@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wird.app",
+      "sha256_cert_fingerprints": [
+        "99:1A:DF:B9:9A:FD:55:2F:0D:F3:5F:A0:D2:12:5E:2C:CF:63:A6:43:34:21:A7:59:E2:BB:9A:F0:1F:67:B1:BE"
+      ]
+    }
+  }
+]
