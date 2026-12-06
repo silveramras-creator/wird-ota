@@ -1,56 +1,42 @@
-/* Husn al-Suhba — site engine v2 (zero-jargon UI; all verification + mirror logic stays silent). */
+/* Husn al-Suhba — site engine v3 (1.5.88). Zero-jargon UI; verification stays silent. */
 "use strict";
 (function () {
   var CFG = window.WIRD_CONFIG || {};
   var B = document.body;
+  var D = document.documentElement;
+  D.classList.add("js");
   var PAGE = B.getAttribute("data-page") || "home";
-  var BASE = B.getAttribute("data-base") || "./";          // relative path to the site root
+  var BASE = B.getAttribute("data-base") || "./";
   var ROOT = "https://silveramras-creator.github.io/";
   var PRIMARY = CFG.PRIMARY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk";
-  var MIRROR = CFG.FALLBACK_APK_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/wird.apk";
+  var RETRY = CFG.RETRY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/download/v1.5.88/wird-1588.apk";
   var CH_LOCAL = BASE + "channel.json";
-  var CH_MIRROR = CFG.FALLBACK_CHANNEL_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/channel.json";
   var SPKI = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMS2RmGBu8HIpyLKl3/Cad41fQ1rFzT6BiPARU62GKmXUjVtfGyFniOXJbEzPeaFQV4OJheRrrm6+bltXVkDXSA==";
   var CERT = "991adfb99afd552f0df35fa0d2125e2ccf63a6433421a759e2bb9af01f67b1be";
   var MARKER = ',\n "signatures": {\n  "ecdsa_p256": "';
   var TRAILER = '"\n },\n "signature_covers": "channel-<code>.json without the `signatures` key, json.dumps(indent=1, ensure_ascii=False), UTF-8"\n}';
   var IN_APP = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Messenger|Instagram|Telegram|TikTok|musical_ly|Bytedance|Line\/|Snapchat|Twitter|WhatsApp|; wv\)/i;
-  var TRUSTED_APK = /^https:\/\/(github\.com\/silveramras-creator\/wird-ota\/releases\/|gwwikfsogfspbmrckryf\.supabase\.co\/storage\/v1\/object\/public\/wird-patches\/)/;
+  var TRUSTED_APK = /^https:\/\/github\.com\/silveramras-creator\/wird-ota\/releases\//;
   var INTENT = "intent://silveramras-creator.github.io/apk/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
     encodeURIComponent(PRIMARY) + ";end";
 
   var $ = function (id) { return document.getElementById(id); };
-  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var ua = navigator.userAgent || "";
   var params = new URLSearchParams(location.search);
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   var android = /Android/i.test(ua);
   var inApp = params.get("webview") === "1" || IN_APP.test(ua);
   var mode = ios ? "ios" : (inApp ? "webview" : (android ? "android" : (/Mobile|Tablet/i.test(ua) ? "android" : "desktop")));
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var arDigits = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-  var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   B.setAttribute("data-mode", mode);
 
-  /* ---------- download target (silent primary → mirror) ---------- */
+  /* ---------- download target ---------- */
   var apkUrl = PRIMARY, lastDl = 0;
   window.__wirdDownloads = 0;                      // test hook: number of download dispatches
-  function setTargets(url) {
-    apkUrl = url;
-    $$("a[data-dl]").forEach(function (a) { a.href = url; });
-  }
+  function setTargets(url) { apkUrl = url; $$("a[data-dl]").forEach(function (a) { a.href = url; }); }
   setTargets(PRIMARY);
-
-  /** Quietly checks that the primary host answers fast; otherwise every button points to the mirror. No UI. */
-  function probePrimary() {
-    if (typeof fetch !== "function") return;
-    var done = false;
-    var t = setTimeout(function () { if (!done) { done = true; setTargets(MIRROR); } }, 3500);
-    Promise.all([
-      fetch("https://github.com/favicon.ico", { method: "HEAD", mode: "no-cors", cache: "no-store", credentials: "omit" }),
-      fetch("https://release-assets.githubusercontent.com/", { method: "HEAD", mode: "no-cors", cache: "no-store", credentials: "omit" })
-    ]).then(function () { if (!done) { done = true; clearTimeout(t); } },
-            function () { if (!done) { done = true; clearTimeout(t); setTargets(MIRROR); } });
-  }
 
   /* ---------- helpers ---------- */
   function copyText(text, btn, doneLabel) {
@@ -70,7 +56,7 @@
     else fallback();
   }
   function share(btn) {
-    var data = { title: "حسن الصحبة", text: "حسن الصحبة — رفيقك اليومي مع القرآن الكريم: مصحف، تسميع صوتي، أذان وأذكار. مجاني وبلا إعلانات.", url: ROOT };
+    var data = { title: "حسن الصحبة", text: "حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك: مصاحف كاملة، تسميع صوتي، أذان وأذكار. مجاني للأبد وبلا إعلانات.", url: ROOT };
     if (navigator.share) navigator.share(data).catch(function () {});
     else copyText(ROOT, btn, "تم نسخ رابط الموقع ✓");
   }
@@ -80,6 +66,18 @@
     t.classList.add("show"); clearTimeout(toastT);
     toastT = setTimeout(function () { t.classList.remove("show"); }, 12000);
   }
+
+  /* ---------- QR modal (offline, pre-rendered) ---------- */
+  var dlg = $("qrModal");
+  function openQr() {
+    if (!dlg) return;
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute("open", "");
+  }
+  function closeQr() { if (!dlg) return; if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+  $$("[data-qr]").forEach(function (b) { b.addEventListener("click", openQr); });
+  $$("[data-qr-close]").forEach(function (b) { b.addEventListener("click", closeQr); });
+  if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) closeQr(); });
 
   /* ---------- the ONE download mechanism: a real <a href> navigation on user tap ---------- */
   function onDownloadClick(e) {
@@ -93,12 +91,13 @@
     toast();                                                                                     // native navigation continues (no 2nd trigger)
   }
   $$("a[data-dl]").forEach(function (a) { a.addEventListener("click", onDownloadClick); });
-  $$("[data-retry]").forEach(function (a) {                                                      // «لم يبدأ التحميل؟» → silent alternate source
-    a.href = MIRROR;
+  $$("[data-retry]").forEach(function (a) {                                                      // «لم يبدأ التحميل؟» → same release, fixed file
+    a.href = RETRY;
     a.addEventListener("click", function () { lastDl = Date.now(); window.__wirdDownloads++; });
   });
   $$("[data-share]").forEach(function (b) { b.addEventListener("click", function () { share(b); }); });
   $$("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { copyText(ROOT + "apk/", b, "تم نسخ الرابط ✓"); }); });
+  $$("[data-copy-site]").forEach(function (b) { b.addEventListener("click", function () { copyText(ROOT, b, "تم نسخ الرابط ✓"); }); });
   $$("[data-intent]").forEach(function (a) { a.href = INTENT; });
   var tx = $("toastx"); if (tx) tx.addEventListener("click", function () { $("toast").classList.remove("show"); });
 
@@ -107,7 +106,7 @@
   if (mode === "ios" && $("iosbar")) $("iosbar").classList.remove("hidden");
   if (mode === "desktop") $$("[data-desktop]").forEach(function (n) { n.classList.remove("hidden"); });
 
-  /* ---------- silent channel verification (ECDSA P-256 / SHA-256, same as the app) ---------- */
+  /* ---------- silent channel verification (same rules as the app) ---------- */
   function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function derToRaw(der) {
     var i = 0; if (der[i++] !== 0x30) throw new Error("sig");
@@ -141,28 +140,22 @@
         return json;
       });
   }
-  function fetchVerified(urls) {
-    if (!urls.length) return Promise.reject(new Error("unavailable"));
-    return fetch(urls[0], { cache: "no-store", credentials: "omit" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then(verify)
-      .catch(function () { return fetchVerified(urls.slice(1)); });
-  }
   function hydrate(ch) {
     var l = ch.latest;
     window.__wirdVerified = true;
-    if (TRUSTED_APK.test(l.apk_url || "") && apkUrl === PRIMARY) setTargets(l.apk_url);
-    var d = new Date(ch.generated_at);
-    var month = isNaN(d) ? "" : MONTHS[d.getUTCMonth()] + " " + arDigits(d.getUTCFullYear());
-    $$("[data-fresh]").forEach(function (n) { if (month) n.textContent = " · " + month; });
+    if (TRUSTED_APK.test(l.apk_url || "")) setTargets(l.apk_url);
+    if (/^[0-9]+(\.[0-9]+){1,3}$/.test(l.name || "")) $$("[data-ver]").forEach(function (n) { n.textContent = l.name; });
     var mb = Math.round(l.bytes / 1048576);
-    $$("[data-size]").forEach(function (n) { n.textContent = "حجم التحميل نحو " + arDigits(mb) + " ميغابايت — يُفضَّل عبر شبكة Wi-Fi"; });
+    if (mb > 0) $$("[data-size]").forEach(function (n) { n.textContent = "حجم التحميل نحو " + arDigits(mb) + " ميغابايت — يُفضَّل عبر شبكة Wi-Fi"; });
     $$("[data-seal]").forEach(function (n) { n.classList.add("ok"); });
   }
   var verified = new Promise(function (resolve) {
     if (!window.crypto || !crypto.subtle || typeof fetch !== "function" || typeof TextEncoder !== "function") { window.__wirdVerified = false; resolve(false); return; }
-    fetchVerified([CH_LOCAL, CH_MIRROR]).then(function (ch) { hydrate(ch); resolve(true); },
-      function () { window.__wirdVerified = false; resolve(false); });   // silent: the page keeps working
+    fetch(CH_LOCAL, { cache: "no-store", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(verify)
+      .then(function (ch) { hydrate(ch); resolve(true); },
+            function () { window.__wirdVerified = false; resolve(false); });   // silent: the page keeps working
   });
   window.__wirdVerifiedP = verified;
 
@@ -181,7 +174,6 @@
         try { var ts = +sessionStorage.getItem("wird_dl_ts") || 0; recent = Date.now() - ts < 60000; } catch (e) {}
         if (recent) finish("بدأ تحميل حسن الصحبة ✓", "تابع التحميل من شريط الإشعارات، ثم اضغط «تثبيت».");
         else {
-          probePrimary();
           var go = function () {
             if (lastDl) return;
             lastDl = Date.now(); window.__wirdDownloads++;
@@ -195,12 +187,21 @@
     } else if (mode === "webview") finish("افتح الصفحة في متصفح Chrome لإتمام التحميل", "تطبيقات التواصل لا تسمح بالتحميل المباشر — اضغط الزر الذهبي بالأعلى وسيكمل Chrome الباقي.");
     else if (mode === "ios") finish("حسن الصحبة متاح لأجهزة أندرويد", "أرسل الرابط إلى هاتف أندرويد لتثبيته هناك.");
     else finish("حمّل حسن الصحبة على هاتفك", "امسح الرمز بكاميرا هاتف أندرويد، أو حمّل الملف وانقله إلى هاتفك.");
-  } else if (PAGE === "home" && mode !== "ios" && mode !== "webview") {
-    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
-    idle(probePrimary);
   }
 
-  /* ---------- tutorial tabs ---------- */
+  /* ---------- hero: word-by-word recitation highlight ---------- */
+  var words = $$("#tasmee .ayah span");
+  if (words.length && !reduced) {
+    var wi = 0;
+    var tick = function () {
+      words.forEach(function (w, k) { w.classList.toggle("on", k === wi); w.classList.toggle("done", k < wi); });
+      wi = wi >= words.length ? 0 : wi + 1;
+    };
+    tick();
+    setInterval(tick, 900);
+  } else if (words.length) words[0].classList.add("on");
+
+  /* ---------- walkthrough tabs ---------- */
   var tabs = $$(".tab");
   if (tabs.length) {
     var DATA = window.WIRD_TUTORIAL || [];
@@ -209,12 +210,16 @@
       var d = DATA[idx]; if (!d) return;
       tabs.forEach(function (t, i) { t.setAttribute("aria-selected", i === idx ? "true" : "false"); t.tabIndex = i === idx ? 0 : -1; });
       if (focus) tabs[idx].focus();
+      tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduced ? "auto" : "smooth" });
       img.classList.add("swap"); guide.classList.add("swap");
       setTimeout(function () {
         img.src = BASE + "assets/" + d.img; img.alt = d.alt;
         $("gTitle").textContent = d.title; $("gLead").textContent = d.lead;
-        var lis = $$("#gSteps li");
-        d.steps.forEach(function (s, i) { if (lis[i]) { lis[i].querySelector("b").textContent = s[0]; lis[i].querySelector("span").textContent = s[1]; } });
+        var ol = $("gSteps"); ol.textContent = "";
+        d.steps.forEach(function (s) {
+          var li = document.createElement("li"), dv = document.createElement("div"), b = document.createElement("b"), sp = document.createElement("span");
+          b.textContent = s[0]; sp.textContent = s[1]; dv.appendChild(b); dv.appendChild(sp); li.appendChild(dv); ol.appendChild(li);
+        });
         guide.setAttribute("aria-labelledby", tabs[idx].id); B.setAttribute("data-tab", String(idx));
         var done = function () { img.classList.remove("swap"); guide.classList.remove("swap"); };
         if (img.complete) requestAnimationFrame(done); else { img.onload = done; img.onerror = done; }
@@ -230,17 +235,18 @@
         else if (k === "End") { e.preventDefault(); select(n - 1, true); }
       });
     });
+    window.__wirdSelectTab = select;
     var prefetch = function () { if (prefetched) return; prefetched = true; DATA.forEach(function (d) { var im = new Image(); im.src = BASE + "assets/" + d.img; }); };
     if ("IntersectionObserver" in window) {
       var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { prefetch(); io2.disconnect(); } }); }, { rootMargin: "400px" });
-      io2.observe($("tutorial"));
+      io2.observe($("tour"));
     }
   }
 
   /* ---------- reveal on scroll ---------- */
   var rv = $$(".rv");
-  if (rv.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  if (rv.length && "IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (n) { io.observe(n); });
   } else rv.forEach(function (n) { n.classList.add("in"); });
 })();
