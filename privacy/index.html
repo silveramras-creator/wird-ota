@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://gwwikfsogfspbmrckryf.supabase.co https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>سياسة الخصوصية — حسن الصحبة</title>
-<meta name="description" content="سياسة الخصوصية لتطبيق حسن الصحبة (com.wird.app).">
-<meta name="theme-color" content="#062419">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
+<meta name="theme-color" content="#0A4434">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="حسن الصحبة">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://silveramras-creator.github.io/wird-ota/privacy/">
-<meta property="og:title" content="حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك">
-<meta property="og:description" content="سياسة الخصوصية لتطبيق حسن الصحبة (com.wird.app).">
+<meta property="og:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
+<meta property="og:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
 <meta property="og:image" content="https://silveramras-creator.github.io/og-card.jpg">
 <meta property="og:image:secure_url" content="https://silveramras-creator.github.io/og-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,47 +21,78 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="شعار حسن الصحبة: قطرة ديوانية ذهبية على خلفية زمردية">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك">
-<meta name="twitter:description" content="سياسة الخصوصية لتطبيق حسن الصحبة (com.wird.app).">
+<meta name="twitter:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
+<meta name="twitter:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
 <meta name="twitter:image" content="https://silveramras-creator.github.io/og-card.jpg">
-<link rel="canonical" href="https://silveramras-creator.github.io/privacy/">
-<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preload" href="../assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1588">
-<script>document.documentElement.className="js";</script>
+<link rel="canonical" href="https://silveramras-creator.github.io/wird-ota/privacy/">
+<link rel="icon" href="../qr-root.svg" type="image/svg+xml">
+<style>
+  :root { --emerald:#0F5E46; --emerald-mid:#0A4434; --emerald-deep:#041A14; --gold:#C6973F; --gold-light:#E6C97A; --ivory:#FCF8F0; --ink:#1E2A25; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; background:var(--ivory); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Amiri","Segoe UI","Tahoma",system-ui,sans-serif; line-height:1.7; }
+  body { display:flex; flex-direction:column; align-items:center; padding:calc(16px + env(safe-area-inset-top)) 14px 24px; }
+  .card { width:100%; max-width:540px; border-radius:22px; }
+  .banner { overflow:hidden; color:var(--ivory);
+    background:radial-gradient(120% 70% at 50% 0%, rgba(212,162,67,.16), transparent 60%), linear-gradient(165deg,#0A4434 0%,#06261E 60%,#041A14 100%);
+    border:1px solid rgba(198,151,63,.7); box-shadow:0 12px 32px rgba(4,26,20,.25), inset 0 0 0 4px rgba(4,26,20,.6), inset 0 0 0 5px rgba(229,190,107,.35); }
+  .top { display:flex; align-items:center; gap:14px; padding:20px 20px 12px; }
+  .crest { width:58px; height:58px; flex:none; }
+  h1 { margin:0; font-size:clamp(20px,5.6vw,25px); color:var(--gold-light); font-weight:700; }
+  .lead { margin:2px 0 0; font-size:15px; opacity:.92; }
+  .bar { height:4px; background:rgba(250,246,238,.15); }
+  .bar i { display:block; height:100%; width:35%; background:var(--gold); animation:slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0% { transform:translateX(120%); } 100% { transform:translateX(-320%); } }
+  .bar.done i { width:100%; animation:none; }
+  .body { padding:14px 20px 20px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:14px; font-weight:700;
+    background:rgba(230,201,122,.16); color:var(--gold-light); border:1px solid rgba(230,201,122,.55); }
+  .badge.bad { background:rgba(255,120,100,.14); color:#FFD7CF; border-color:rgba(255,160,140,.6); }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:14px; color:#E9E1CC; }
+  .sharow { display:flex; align-items:center; gap:8px; margin-top:8px; }
+  .sha { flex:1; font-size:11px; direction:ltr; unicode-bidi:isolate; word-break:break-all; color:#CFC5AA; font-family:ui-monospace,Menlo,monospace; }
+  .mini { flex:none; min-height:32px; padding:0 10px; border-radius:10px; border:1px solid rgba(230,201,122,.6); background:transparent;
+    color:var(--gold-light); font:inherit; font-size:12px; cursor:pointer; }
+  .cta { display:flex; align-items:center; justify-content:center; text-align:center; min-height:62px; margin-top:16px; padding:10px 14px;
+    border-radius:16px; background:linear-gradient(180deg,#E6C97A,#C6973F); color:#1d1406; font-weight:800; font-size:clamp(17px,5vw,20px);
+    text-decoration:none; box-shadow:0 6px 18px rgba(198,151,63,.35); }
+  .alt { display:block; margin-top:10px; text-align:center; color:var(--gold-light); font-size:14px; }
+  .steps { margin:14px 0 0; padding:0 18px 0 0; font-size:14px; color:#E9E1CC; }
+  .steps li { margin:2px 0; }
+  .panel { width:100%; max-width:540px; margin-top:14px; background:#fff; color:var(--ink); border-radius:18px; border:2px solid var(--gold); padding:18px; }
+  .panel h2 { margin:0 0 8px; font-size:19px; color:var(--emerald); }
+  .panel p { margin:0; font-size:16px; }
+  .pinned { position:sticky; top:0; z-index:10; margin:0 0 14px; box-shadow:0 8px 24px rgba(4,26,20,.28); }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:52px; margin-top:12px; border-radius:14px; border:0;
+    background:var(--emerald); color:var(--ivory); font:inherit; font-weight:700; font-size:17px; text-decoration:none; cursor:pointer; width:100%; }
+  .btn.ghost { background:transparent; color:var(--emerald); border:1px solid var(--gold); min-height:46px; font-size:15px; }
+  .hint { margin-top:10px; font-size:14px; color:#5a6a63; }
+  .desk { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .desk img { width:220px; height:220px; border-radius:16px; background:#FBF6EA; border:2px solid var(--gold); }
+  .desk .side { flex:1; min-width:200px; }
+  .hidden { display:none !important; }
+  footer { margin-top:18px; font-size:12px; color:#6b7a73; text-align:center; max-width:540px; }
+  footer a { color:inherit; }
+  footer code { direction:ltr; unicode-bidi:isolate; font-size:10px; word-break:break-all; }
+  @media (prefers-color-scheme: dark) {
+    html,body { background:#041A14; color:#E9E3D2; }
+    .panel { background:#0A2A20; color:#E9E3D2; } .panel h2 { color:var(--gold-light); }
+    .btn.ghost { color:var(--gold-light); } .hint, footer { color:#93A39B; }
+  }
+</style>
 </head>
-<body data-page="privacy" data-base="../">
-<div class="page">
-<div class="topbar hidden" id="wvbar" role="region" aria-label="فتح في المتصفح">
-  <div class="wrap">
-    <p>للتحميل السريع، اضغط هنا للفتح في متصفح Chrome<small>أو اضغط ⋮ أعلى الشاشة ثم «فتح في المتصفح».</small></p>
-    <div class="acts">
-      <a class="btn btn-gold btn-sm" data-intent href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8 4.8 6.7M15.1 13.8l-4.1 7.1"/></svg>افتح في Chrome</a>
-      <button class="btn btn-ghost btn-sm" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>نسخ رابط التحميل</button>
-    </div>
+<body data-page="privacy">
+<section class="card banner">
+  <div class="top">
+    <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 4 C72 26 88 44 88 62 A38 38 0 0 1 12 62 C12 44 28 26 50 4Z" fill="#063B2D" stroke="#C99432" stroke-width="4"/>
+      <polygon fill="#E5BE6B" points="50,34 55.4,48.6 70,46 58.6,56 70,66 55.4,63.4 50,78 44.6,63.4 30,66 41.4,56 30,46 44.6,48.6"/>
+      <circle cx="50" cy="56" r="5" fill="#0E735B"/>
+    </svg>
+    <div><h1>سياسة الخصوصية — حسن الصحبة</h1><p class="lead">آخر تحديث: ٢٠٢٦/١١/٣٠ · com.wird.app</p></div>
   </div>
-</div>
-<div class="topbar hidden" id="iosbar" role="region" aria-label="أجهزة آيفون">
-  <div class="wrap">
-    <p>حسن الصحبة متاح حالياً لأجهزة أندرويد<small>أرسل رابط الموقع إلى هاتف أندرويد — لك أو لمن تحب — لتثبيته هناك.</small></p>
-    <div class="acts"><button class="btn btn-gold btn-sm" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></svg>إرسال الرابط</button></div>
-  </div>
-</div>
-
-<header class="nav"><div class="wrap"><nav class="bar" aria-label="القائمة">
-  <a class="brand" href="../" aria-label="حسن الصحبة — الصفحة الرئيسية"><img src="../assets/emblem-96.webp" alt="" width="40" height="41"><span>حسن الصحبة</span></a>
-  <a class="link-quiet" href="../">تعرّف على التطبيق</a>
-</nav></div></header>
-<main>
-<div class="doc">
-  <section class="panel glass tz" aria-labelledby="ptitle">
-    <img class="crest" src="../assets/emblem-224.webp" alt="شعار حسن الصحبة" width="96" height="98">
-    <h1 id="ptitle">سياسة الخصوصية — حسن الصحبة</h1>
-    <p class="meta">آخر تحديث: ٢٠٢٦/١١/٣٠ · <bdi>com.wird.app</bdi></p>
-  </section>
-  <section class="panel glass tz" lang="ar">
+</section>
+<section class="panel" lang="ar">
   <h2>باختصار</h2>
   <p>لا إعلانات، ولا تتبّع، ولا حسابات، ولا بيع أو مشاركة لأي بيانات. يعمل التطبيق على جهازك.</p>
   <h2>التسميع والصوت</h2>
@@ -75,8 +105,8 @@
   <p>تقرير التشخيص اختياري تماماً: لا يُنشأ ولا يُرسَل إلا عندما تضغط أنت «إرسال تقرير»، وتراه قبل إرساله. يحتوي معلومات تقنية عن الجهاز والتطبيق دون اسمك أو جهات اتصالك.</p>
   <h2>التواصل</h2>
   <p>للاستفسار: صفحة المشروع على GitHub — github.com/silveramras-creator/wird-ota</p>
-  </section>
-  <section class="panel glass tz" lang="en" dir="ltr">
+</section>
+<section class="panel" lang="en" dir="ltr">
   <h2>Privacy Policy (English)</h2>
   <p><b>Summary.</b> Husn al-Suhba (com.wird.app) shows no ads, contains no analytics or tracking SDKs, requires no account and never sells or shares personal data.</p>
   <p><b>Audio.</b> Recitation checking (Tasmee') processes microphone audio on-device with a bundled speech model; no recording leaves the device or is stored remotely. Microphone access is requested only when you start a Tasmee' session.</p>
@@ -84,12 +114,7 @@
   <p><b>Updates and resource packs.</b> Signed update channels and resource packs are downloaded from GitHub and Supabase without any user identifier.</p>
   <p><b>Diagnostic reports.</b> Reports are optional and user-initiated: one is created and sent only when you tap “send report”, and you can review it first. It contains technical device/app information, not your name or contacts.</p>
   <p><b>Contact.</b> github.com/silveramras-creator/wird-ota</p>
-  </section>
-</div>
-</main>
-<footer class="mini-foot"><a href="../">الصفحة الرئيسية</a><a href="../privacy/">سياسة الخصوصية</a></footer>
-</div>
-<script src="../config.js?v=1588"></script>
-<script src="../assets/app.js?v=1588"></script>
+</section>
+<footer><a href="../">العودة لصفحة التحميل</a></footer>
 </body>
 </html>

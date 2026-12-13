@@ -1,4 +1,4 @@
-/* Husn al-Suhba — site 1.5.88 · Emerald / Obsidian / Antique Gold · Tazhib + Liquid Glass (RTL) */
+/* Husn al-Suhba — site 1.5.98 · Emerald / Obsidian / Antique Gold · Tazhib + Liquid Glass (RTL) */
 @font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(amiri-400.woff2) format("woff2")}
 @font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(amiri-700.woff2) format("woff2")}
 @font-face{font-family:"Cairo";font-weight:500 800;font-display:swap;src:url(cairo.woff2) format("woff2")}
@@ -314,3 +314,70 @@ footer.foot{padding:40px 0 34px;border-top:1px solid rgba(227,200,135,.14);margi
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:none}
 body[data-page=privacy] .panel p,body[data-page=privacy] .panel h2,body[data-page=privacy] .panel ul{text-align:start}
+
+
+/* ---------- v1.5.98 release highlights + Shamela sanctuary ---------- */
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;margin:0 auto 12px;max-width:100%;flex-wrap:wrap;justify-content:center;
+  font:700 13px/1.5 var(--f-ui);color:var(--gold-3);background:rgba(24,120,90,.28);border:1px solid rgba(227,200,135,.32)}
+.hero-pill b{color:#fff;background:rgba(201,164,92,.28);padding:1px 9px;border-radius:999px;font-size:12px}
+.nav-links a{padding:7px 10px;font-size:14.2px}
+
+.rel-grid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:760px){.rel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.rel-card{padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.rel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rel-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  font:700 12.5px/1.4 var(--f-ui);color:var(--gold-3);background:rgba(201,164,92,.14);border:1px solid rgba(227,200,135,.3)}
+.rel-card p{color:var(--ink-2);font-size:16px;line-height:1.8}
+
+.shamela-shell{margin-top:28px;padding:clamp(18px,3.5vw,34px)}
+.sh-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+@media (min-width:860px){.sh-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.sh-stat{padding:14px 10px;border-radius:var(--r-md);text-align:center;
+  background:rgba(6,36,25,.55);border:1px solid rgba(227,200,135,.22)}
+.sh-stat strong{display:block;font:800 clamp(21px,2.8vw,29px)/1.25 var(--f-ui);color:var(--gold-3)}
+.sh-stat span{display:block;margin-top:4px;font:600 13px/1.5 var(--f-ui);color:var(--ink-2)}
+
+.tracks-wrap{margin:16px 0 24px;text-align:center}
+.tracks-label{display:block;font:700 14px/1.6 var(--f-ui);color:var(--gold-2);margin-bottom:10px}
+.tracks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tracks li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font:600 13.2px/1.4 var(--f-ui);color:var(--ivory);background:rgba(255,255,255,.06);border:1px solid rgba(227,200,135,.24)}
+.tracks li i{font-style:normal;color:var(--gold-2)}
+.madhhabs{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font:600 12.5px/1.5 var(--f-ui)}
+.madhhabs span{padding:3px 10px;border-radius:999px;background:rgba(201,164,92,.1);border:1px solid rgba(227,200,135,.2);color:var(--gold-3)}
+
+.sh-grid{display:grid;gap:16px}
+@media (min-width:920px){.sh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.sh-card{padding:18px 16px;border-radius:var(--r-lg);background:rgba(5,14,10,.52);border:1px solid rgba(227,200,135,.2);
+  display:flex;flex-direction:column;gap:12px;min-width:0}
+.sh-card h3{font-size:clamp(18.5px,2vw,22px)}
+.sh-card p{color:var(--ink-2);font-size:15.6px;line-height:1.8}
+.sh-shot{border-radius:14px;overflow:hidden;border:1px solid rgba(227,200,135,.22);background:#07120e;margin-top:auto}
+.sh-shot img{width:100%;height:220px;object-fit:cover;object-position:top center}
+.sh-foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(227,200,135,.16);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.sh-foot p{font:600 14.8px/1.75 var(--f-ui);color:var(--ink-2);max-width:680px}
+.sh-foot p b{color:var(--gold-3)}
+
+.hero-pill{border-radius:16px;padding:6px 14px}
+@media (min-width:640px){.hero-pill{border-radius:999px}}
+.rel-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(201,164,92,.12);border:1px solid rgba(227,200,135,.28);color:var(--gold-2);flex:none}
+.rel-card .ic svg{width:22px;height:22px;display:block}
+
+/* ---- v1600: Student Hub centrepiece + mobile fold (CTA before scroll on 390px) ---- */
+.student-hub{background:linear-gradient(180deg,transparent,rgba(13,74,54,.28),transparent)}
+.hub-grid{display:grid;gap:26px;align-items:center}
+.hub-shot{margin:0;display:flex;justify-content:center}
+.hub-shot img{width:min(300px,78vw);height:auto;border-radius:28px;border:1px solid var(--glass-line);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}
+.hub-fix{font-size:19px;line-height:1.9;color:var(--ivory)}
+.hub-fix b{color:var(--gold-3)}
+.hub-tracks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.hub-tracks span{padding:9px 16px;border:1px solid rgba(201,164,92,.45);border-radius:14px;background:rgba(201,164,92,.08);font:600 15px var(--f-ui);color:var(--gold-3)}
+.hub-madhhab{color:var(--ink-2);line-height:1.9}
+@media (min-width:900px){.hub-grid{grid-template-columns:.85fr 1.15fr}}
+@media (max-width:979px){
+  .hero{padding-top:10px}.hero .emblem{width:76px;height:auto}.hero h1{font-size:32px}
+  .hero .sub{font-size:16px;line-height:1.7}.stats{margin-top:18px}
+}

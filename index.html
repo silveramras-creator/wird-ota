@@ -3,287 +3,481 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://gwwikfsogfspbmrckryf.supabase.co https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>حسن الصحبة — تحميل التطبيق</title>
-<meta name="description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
-<meta name="theme-color" content="#0A4434">
+<title>حسن الصحبة — مصحف وتسميع ذكي، المكتبة الشاملة، وأذان مخصّص · مجاني بلا إعلانات</title>
+<meta name="description" content="حسن الصحبة (الإصدار 1.6.0): مصاحف كاملة وتسميع صوتي كلمة بكلمة دون إنترنت، خزانة المكتبة الشاملة (٨٬٥٨٩ كتاباً بقراءة صوتية طبيعية)، واستوديو الأذان والمواسم الهجرية. مجاني للأبد، بلا إعلانات.">
+<meta name="theme-color" content="#062419">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://silveramras-creator.github.io/wird-ota/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="حسن الصحبة">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="حسن الصحبة">
+<meta property="og:title" content="حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك">
+<meta property="og:description" content="مجاني للأبد، بلا إعلانات، ويعمل دون إنترنت: مصاحف وتسميع صوتي، المكتبة الشاملة (٨٬٥٨٩ كتاباً)، واستوديو الأذان والمواسم الهجرية.">
 <meta property="og:url" content="https://silveramras-creator.github.io/wird-ota/">
-<meta property="og:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
-<meta property="og:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
 <meta property="og:image" content="https://silveramras-creator.github.io/og-card.jpg">
-<meta property="og:image:secure_url" content="https://silveramras-creator.github.io/og-card.jpg">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="شعار حسن الصحبة: قطرة ديوانية ذهبية على خلفية زمردية">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
-<meta name="twitter:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
-<meta name="twitter:image" content="https://silveramras-creator.github.io/og-card.jpg">
-<link rel="canonical" href="https://silveramras-creator.github.io/">
-<link rel="icon" href="./qr-root.svg" type="image/svg+xml">
-<style>
-  :root { --emerald:#0F5E46; --emerald-mid:#0A4434; --emerald-deep:#041A14; --gold:#C6973F; --gold-light:#E6C97A; --ivory:#FCF8F0; --ink:#1E2A25; }
-  * { box-sizing:border-box; }
-  html,body { margin:0; min-height:100%; background:var(--ivory); color:var(--ink);
-    font-family:"Noto Naskh Arabic","Amiri","Segoe UI","Tahoma",system-ui,sans-serif; line-height:1.7; }
-  body { display:flex; flex-direction:column; align-items:center; padding:calc(16px + env(safe-area-inset-top)) 14px 24px; }
-  .card { width:100%; max-width:540px; border-radius:22px; }
-  .banner { overflow:hidden; color:var(--ivory);
-    background:radial-gradient(120% 70% at 50% 0%, rgba(212,162,67,.16), transparent 60%), linear-gradient(165deg,#0A4434 0%,#06261E 60%,#041A14 100%);
-    border:1px solid rgba(198,151,63,.7); box-shadow:0 12px 32px rgba(4,26,20,.25), inset 0 0 0 4px rgba(4,26,20,.6), inset 0 0 0 5px rgba(229,190,107,.35); }
-  .top { display:flex; align-items:center; gap:14px; padding:20px 20px 12px; }
-  .crest { width:58px; height:58px; flex:none; }
-  h1 { margin:0; font-size:clamp(20px,5.6vw,25px); color:var(--gold-light); font-weight:700; }
-  .lead { margin:2px 0 0; font-size:15px; opacity:.92; }
-  .bar { height:4px; background:rgba(250,246,238,.15); }
-  .bar i { display:block; height:100%; width:35%; background:var(--gold); animation:slide 1.4s ease-in-out infinite; }
-  @keyframes slide { 0% { transform:translateX(120%); } 100% { transform:translateX(-320%); } }
-  .bar.done i { width:100%; animation:none; }
-  .body { padding:14px 20px 20px; }
-  .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:14px; font-weight:700;
-    background:rgba(230,201,122,.16); color:var(--gold-light); border:1px solid rgba(230,201,122,.55); }
-  .badge.bad { background:rgba(255,120,100,.14); color:#FFD7CF; border-color:rgba(255,160,140,.6); }
-  .meta { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:14px; color:#E9E1CC; }
-  .sharow { display:flex; align-items:center; gap:8px; margin-top:8px; }
-  .sha { flex:1; font-size:11px; direction:ltr; unicode-bidi:isolate; word-break:break-all; color:#CFC5AA; font-family:ui-monospace,Menlo,monospace; }
-  .mini { flex:none; min-height:32px; padding:0 10px; border-radius:10px; border:1px solid rgba(230,201,122,.6); background:transparent;
-    color:var(--gold-light); font:inherit; font-size:12px; cursor:pointer; }
-  .cta { display:flex; align-items:center; justify-content:center; text-align:center; min-height:62px; margin-top:16px; padding:10px 14px;
-    border-radius:16px; background:linear-gradient(180deg,#E6C97A,#C6973F); color:#1d1406; font-weight:800; font-size:clamp(17px,5vw,20px);
-    text-decoration:none; box-shadow:0 6px 18px rgba(198,151,63,.35); }
-  .alt { display:block; margin-top:10px; text-align:center; color:var(--gold-light); font-size:14px; }
-  .steps { margin:14px 0 0; padding:0 18px 0 0; font-size:14px; color:#E9E1CC; }
-  .steps li { margin:2px 0; }
-  .panel { width:100%; max-width:540px; margin-top:14px; background:#fff; color:var(--ink); border-radius:18px; border:2px solid var(--gold); padding:18px; }
-  .panel h2 { margin:0 0 8px; font-size:19px; color:var(--emerald); }
-  .panel p { margin:0; font-size:16px; }
-  .pinned { position:sticky; top:0; z-index:10; margin:0 0 14px; box-shadow:0 8px 24px rgba(4,26,20,.28); }
-  .btn { display:flex; align-items:center; justify-content:center; min-height:52px; margin-top:12px; border-radius:14px; border:0;
-    background:var(--emerald); color:var(--ivory); font:inherit; font-weight:700; font-size:17px; text-decoration:none; cursor:pointer; width:100%; }
-  .btn.ghost { background:transparent; color:var(--emerald); border:1px solid var(--gold); min-height:46px; font-size:15px; }
-  .hint { margin-top:10px; font-size:14px; color:#5a6a63; }
-  .desk { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; }
-  .desk img { width:220px; height:220px; border-radius:16px; background:#FBF6EA; border:2px solid var(--gold); }
-  .desk .side { flex:1; min-width:200px; }
-  .hidden { display:none !important; }
-  footer { margin-top:18px; font-size:12px; color:#6b7a73; text-align:center; max-width:540px; }
-  footer a { color:inherit; }
-  footer code { direction:ltr; unicode-bidi:isolate; font-size:10px; word-break:break-all; }
-  @media (prefers-color-scheme: dark) {
-    html,body { background:#041A14; color:#E9E3D2; }
-    .panel { background:#0A2A20; color:#E9E3D2; } .panel h2 { color:var(--gold-light); }
-    .btn.ghost { color:var(--gold-light); } .hint, footer { color:#93A39B; }
-  }
-</style>
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero-today.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=1600">
+<script>document.documentElement.className="js";</script>
 </head>
-<body data-page="root">
-<section class="panel pinned hidden" id="webview" role="alert">
-  <h2>متصفح هذا التطبيق يمنع تحميل الملفات</h2>
-  <p>افتح الرابط في متصفح Chrome ليبدأ التحميل فوراً.</p>
-  <a class="btn" id="chrome" href="intent://silveramras-creator.github.io/apk/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fgithub.com%2Fsilveramras-creator%2Fwird-ota%2Freleases%2Flatest%2Fdownload%2Fwird.apk;end">افتح في متصفح Chrome للتحميل الفوري</a>
-  <button class="btn ghost" id="copy" type="button">نسخ رابط التحميل</button>
-  <p class="hint">أو اضغط على (⋮) بالأعلى ← الفتح في المتصفح</p>
-</section>
+<body data-page="home" data-base="./">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5.5 12.4a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/><circle cx="12" cy="11" r="1.6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v3M15.5 4.5h3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.4 1.6-1.4H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-corner" viewBox="0 0 40 40"><g fill="none" stroke="#d7b46a" stroke-linecap="round"><path d="M3 30V9a6 6 0 0 1 6-6h21" stroke-width="1.3"/><path d="M8 24V12a4 4 0 0 1 4-4h12" stroke-width=".9" opacity=".55"/></g><path d="M3 34.5l1.8 1.8L3 38.1l-1.8-1.8zM34.5 3l1.8 1.8L34.5 6.6l-1.8-1.8z" fill="#d7b46a"/><circle cx="12" cy="12" r="1.6" fill="#d7b46a"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol></defs></svg>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<section class="card banner" role="status" aria-live="polite">
-  <div class="top">
-    <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M50 4 C72 26 88 44 88 62 A38 38 0 0 1 12 62 C12 44 28 26 50 4Z" fill="#063B2D" stroke="#C99432" stroke-width="4"/>
-      <polygon fill="#E5BE6B" points="50,34 55.4,48.6 70,46 58.6,56 70,66 55.4,63.4 50,78 44.6,63.4 30,66 41.4,56 30,46 44.6,48.6"/>
-      <circle cx="50" cy="56" r="5" fill="#0E735B"/>
-    </svg>
-    <div>
-      <h1 id="title">تحميل تطبيق حسن الصحبة</h1>
-      <p class="lead" id="lead">المصحف الشريف والأذكار ومواقيت الصلاة والتسميع — لأجهزة أندرويد.</p>
+<div id="wvbar" class="topbar hidden" role="region" aria-label="تنبيه المتصفح">
+  <div class="wrap">
+    <div><p>أنت داخل تطبيق تواصل لا يسمح بالتحميل</p><small>افتح الصفحة في Chrome بضغطة واحدة لإتمام التحميل.</small></div>
+    <div class="acts"><a class="btn btn-gold btn-sm" data-intent href="#">افتح في Chrome</a><button class="btn btn-ghost btn-sm" type="button" data-copy>انسخ الرابط</button></div>
+  </div>
+</div>
+<div id="iosbar" class="topbar hidden" role="region" aria-label="تنبيه الآيفون">
+  <div class="wrap">
+    <div><p>حسن الصحبة متاح حالياً لأجهزة أندرويد</p><small>أرسل الرابط إلى هاتف أندرويد لتثبيته، أو شاركه مع من تحب.</small></div>
+    <div class="acts"><button class="btn btn-gold btn-sm" type="button" data-share>شارك الرابط</button></div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="حسن الصحبة — أعلى الصفحة"><img src="assets/emblem-96.webp" width="96" height="98" alt=""><span>حسن الصحبة</span></a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#whats-new">ما الجديد</a><a href="#shamela">المكتبة الشاملة</a><a href="#features">المزايا</a><a href="#tour">من الداخل</a><a href="#install">التثبيت</a><a href="#faq">أسئلة شائعة</a><a href="#share">انشر الخير</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>حمّل مجاناً</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <img class="emblem" src="assets/emblem-224.webp" width="224" height="228" alt="شعار حسن الصحبة بالخط الديواني">
+        <div><span class="hero-pill"><b>جديد ١.٦.٠</b> كتب طالب العلم تفتح أخيراً · تنزيل واحد بلا تعليق ولا رفض</span></div>
+        <h1 id="h1">رفيقك اليومي مع كتاب الله <span class="g">وصلاتك وخزانة التراث</span></h1>
+        <p class="sub"><b>مجاني للأبد، بلا إعلانات، ويعمل دون إنترنت.</b> مصاحف كاملة بتسميع يسمعك كلمةً بكلمة، وخزانة <b>«المكتبة الشاملة»</b> بقراءة صوتية طبيعية، وأذان ومواسم هجرية على ذوقك — في تطبيق واحد أنيق.</p>
+        <div class="cta">
+          <a class="btn btn-gold btn-lg glow" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>حمّل حسن الصحبة مجاناً</a>
+          <span class="badge" data-seal><i aria-hidden="true"></i>الإصدار <bdi data-ver>1.6.0</bdi> · أندرويد <bdi class="num">٧</bdi> إلى <bdi class="num">١٦</bdi></span>
+          <span class="dl-note" data-size>حجم التحميل نحو ٤٥ ميغابايت — يُفضَّل عبر شبكة Wi-Fi</span>
+          <div class="qr-inline hidden" data-desktop>
+            <button class="btn btn-ghost btn-sm" type="button" data-qr><svg aria-hidden="true"><use href="#i-qr"/></svg>امسح الرمز بهاتفك لتحميله</button>
+          </div>
+        </div>
+        <ul class="trust">
+          <li><svg aria-hidden="true"><use href="#i-heart"/></svg>صدقة جارية</li>
+          <li><svg aria-hidden="true"><use href="#i-off"/></svg>بلا إنترنت</li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg>بلا حسابات ولا تتبّع</li>
+          <li><svg aria-hidden="true"><use href="#i-refresh"/></svg>تحديث تلقائي</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="phone"><img src="assets/hero-today.webp" width="660" height="1431" fetchpriority="high" decoding="async" alt="الشاشة الرئيسية في حسن الصحبة: لوحة مواقيت زجاجية فوق صورة المسجد، ومتابعة الورد وآية اليوم"></div>
+        <div class="float glass mini-chip" aria-hidden="true"><svg><use href="#i-off"/></svg>يعمل دون إنترنت</div>
+        <div class="float glass tasmee-chip" id="tasmee" aria-label="مثال على التسميع: تُظلَّل كل كلمة لحظة نطقها">
+          <div class="lbl"><i></i>تسميع · كلمة بكلمة</div>
+          <p class="ayah" aria-hidden="true"><span>وَقُل</span> <span>رَّبِّ</span> <span>زِدْنِي</span> <span>عِلْمًا</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat glass" role="listitem"><b>مصاحف وتسميع ذكي</b><span>المدينة والتجويد والشمرلي و<bdi class="num">٢٠</bdi> رواية · تظليل كلمة بكلمة</span></div>
+      <div class="stat glass" role="listitem"><b><bdi class="num">٨٬٥٨٩</bdi> كتاباً من الشاملة</b><span><bdi class="num">٤٠</bdi> علماً شرعياً و<bdi class="num">٢١</bdi> موسوعة تفسير · قراءة صوتية</span></div>
+      <div class="stat glass" role="listitem"><b><bdi class="num">٨٩</bdi> قارئاً واستوديو أذان</b><span>الربط التتابعي للحفظ · خصّص صوت الأذان والسحور</span></div>
+      <div class="stat glass" role="listitem"><b>مجاني <bdi class="num">١٠٠٪</bdi> للأبد</b><span>صفر إعلانات · متوافق مع كل الهواتف</span></div>
     </div>
   </div>
-  <div class="bar" id="bar"><i></i></div>
-  <div class="body">
-    <span class="badge hidden" id="badge">تم التحقق من التوقيع الرقمي للمطور ✓</span>
-    <div class="meta" id="meta"><span id="ver">الإصدار: ١.٦.٠</span><span id="size">الحجم: ٤٥.٥ م.ب</span></div>
-    <div class="sharow"><div class="sha" id="sha">SHA-256 ff3a4c3753c5467e66b8969edd2cb4a691221d60029eb63041f405639053bccd</div><button class="mini" id="copysha" type="button">نسخ</button></div>
-    <a class="cta" id="cta" href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk" download="HusnAlSuhba-1.6.0.apk" rel="nofollow noopener">تحميل التطبيق الآن (APK · ٤٥.٥ م.ب)</a>
-    <a class="alt" id="alt" href="https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/wird.apk" download="HusnAlSuhba-1.6.0.apk" rel="nofollow noopener">بدء بطيء؟ التحميل من الخادم الاحتياطي</a>
-    <a class="cta hidden" id="play" href="#" rel="noopener">متوفر على Google Play</a>
-    <ol class="steps" id="steps">
-      <li>بعد اكتمال التحميل افتح الملف من شريط الإشعارات واضغط «تثبيت».</li>
-      <li>إن طُلب منك، اسمح بالتثبيت من هذا المصدر ثم ارجع واضغط «تثبيت».</li>
-      <li>إن كان التطبيق مثبتاً فسيُحدَّث مع الحفاظ على بياناتك.</li>
-    </ol>
-  </div>
 </section>
 
-<section class="panel hidden" id="ios">
-  <h2>تطبيق حسن الصحبة متاح حالياً لأجهزة Android فقط</h2>
-  <p>يمكنك مشاركة الرابط مع أصدقائك أو فتحه من هاتف أندرويد.</p>
-  <button class="btn" id="share" type="button">مشاركة الرابط</button>
-</section>
 
-<section class="panel hidden" id="desktop">
-  <div class="desk">
-    <img id="qr" src="./qr-root.svg" alt="رمز QR لتحميل حسن الصحبة: silveramras-creator.github.io">
-    <div class="side">
-      <h2>امسح الرمز بكاميرا هاتفك الأندرويد</h2>
-      <p>أو حمّل الملف مباشرة ثم انقله إلى هاتفك.</p>
-      <a class="btn" id="deskdl" href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk" rel="nofollow noopener">تحميل مباشر (APK)</a>
+<!-- ================= STUDENT HUB — CENTREPIECE (1.6.0) =================
+     NOTE: student-hub.webp is a faithful composition in the app's own design language
+     (real capture requires a handset; do not relabel another screen as the Hub). -->
+<section class="sec student-hub" id="student-hub" aria-labelledby="hub-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">بوابة طالب العلم</span>
+      <h2 class="display" id="hub-h">٨٬٥٨٩ كتاباً <em>بين يديك</em></h2>
+      <p class="sec-lead">من بوابة طالب العلم إلى «المكتبة الشاملة» كلها: ٤٠ علماً في ثمانية مسارات، تقرأ بتقليبٍ ورقي وحاشية لا تُضيّع موضعك، وتسمع قراءة صوتية طبيعية دون إنترنت — كتاباً واحداً في كل مرة، باختيارك.</p>
+    </div>
+    <div class="hub-grid">
+      <figure class="hub-shot rv"><img src="assets/student-hub.webp" width="704" height="1520" loading="lazy" decoding="async" alt="بوابة طالب العلم في حسن الصحبة: ٨٬٥٨٩ كتاباً ومسارات العلوم الثمانية"></figure>
+      <div class="hub-body rv">
+        <p class="hub-fix">في الإصدارات الماضية، كتابٌ حمّلته قد لا يفتح. في ١.٦.٠ <b>الكتب التي لم تكن تفتح صارت تفتح</b> — أُصلح مسار التخزين نفسه، حتى مع مجلد قديم لا يُقرأ.</p>
+        <div class="hub-tracks" role="list" aria-label="مسارات الدراسة الثمانية">
+          <span role="listitem">التفسير وعلوم القرآن</span><span role="listitem">الحديث الشريف وعلومه</span>
+          <span role="listitem">العقيدة والتوحيد</span><span role="listitem">الفقه وأصوله والفتاوى</span>
+          <span role="listitem">المتون العلمية</span><span role="listitem">السيرة والتاريخ والتراجم</span>
+          <span role="listitem">اللغة والنحو والأدب</span><span role="listitem">الرقائق والآداب والأذكار</span>
+        </div>
+        <p class="hub-madhhab">وفي الفقه: الحنفي · المالكي · الشافعي · الحنبلي · الفقه العام وأصوله — و٢١ موسوعة قرآنية بضغطة طويلة على أي آية، و٥٢ كتاباً تأسيسياً للبدء فوراً، و١٠ كتب مصوّرة.</p>
+        <a class="btn btn-gold btn-lg" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>ابدأ طلب العلم مجاناً</a>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>تحقق التوقيع: ECDSA P-256 بالمفتاح المثبّت نفسه في التطبيق · بصمة شهادة التوقيع
-  <code>99:1A:DF:B9:9A:FD:55:2F:0D:F3:5F:A0:D2:12:5E:2C:CF:63:A6:43:34:21:A7:59:E2:BB:9A:F0:1F:67:B1:BE</code><br><a href="./privacy/">سياسة الخصوصية · Privacy</a></footer>
+<!-- ================= WHAT'S NEW IN 1.6.0 ================= -->
+<section class="sec" id="whats-new" aria-labelledby="wn-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">جديد الإصدار ١.٦.٠</span>
+      <h2 class="display" id="wn-h">التنزيل الذي <em>يكتمل أخيراً</em></h2>
+      <p class="sec-lead">كان التحميل يصل إلى ١٠٠٪ ثم يختفي. هذا الإصدار أُعيد فيه بناء طريق التنزيل والتخزين نفسه — وقِيس على هاتف حقيقي بمجلد مكسور، لا على الورق.</p>
+    </div>
 
-<script src="./config.js"></script>
-<script>
-"use strict";
-(function () {
-  var CFG = window.WIRD_CONFIG || {};
-  var APK = CFG.PRIMARY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk";
-  var SB_APK = CFG.FALLBACK_APK_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/wird.apk";
-  var LOCAL = "./channel.json";
-  var SB = CFG.FALLBACK_CHANNEL_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/channel.json";
-  var ROOT = "https://silveramras-creator.github.io/";
-  var SPKI = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMS2RmGBu8HIpyLKl3/Cad41fQ1rFzT6BiPARU62GKmXUjVtfGyFniOXJbEzPeaFQV4OJheRrrm6+bltXVkDXSA==";
-  var CERT = "991adfb99afd552f0df35fa0d2125e2ccf63a6433421a759e2bb9af01f67b1be";
-  var DLNAME = "HusnAlSuhba-1.6.0.apk";
-  var MARKER = ',\n "signatures": {\n  "ecdsa_p256": "';
-  var TRAILER = '"\n },\n "signature_covers": "channel-<code>.json without the `signatures` key, json.dumps(indent=1, ensure_ascii=False), UTF-8"\n}';
-  var IN_APP = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Messenger|Instagram|Telegram|TikTok|musical_ly|Bytedance|Line\/|Snapchat|Twitter|WhatsApp|; wv\)/i;
-  var TRUSTED_APK = /^https:\/\/(github\.com\/silveramras-creator\/wird-ota\/releases\/|gwwikfsogfspbmrckryf\.supabase\.co\/storage\/v1\/object\/public\/wird-patches\/)/;
-  var AUTO_MS = 600, FALLBACK_MS = 400;
+    <div class="rel-grid">
+      <article class="rel-card glass tz rv"><div class="rel-head"><span class="rel-tag">إصلاح جوهري</span><div class="ic" style="margin:0" aria-hidden="true"><svg><use href="#i-shield"/></svg></div></div>
+        <h3>كتب وحزم كانت تُرفض صارت تُفتح</h3><p>أُلغي رفض المسارات ذات الروابط الرمزية — وهو على أندرويد مسار بيانات التطبيق نفسه. الآن تُقبل الأسماء المستعارة للنظام كما هي، ولا يُرفض إلا خروج حقيقي عن الجذر.</p>
+        <ul class="chips"><li>الحزم الخمس تعمل كلها</li><li>حتى مع مجلد Download/Wird لا يُقرأ</li></ul></article>
+      <article class="rel-card glass tz rv"><div class="rel-head"><span class="rel-tag">تنزيل واحد</span><div class="ic" style="margin:0" aria-hidden="true"><svg><use href="#i-dl"/></svg></div></div>
+        <h3>طريق واحد، بلا تعليق ولا «نجاح» صامت</h3><p>انتهى زمن تعليق التنزيل ست ساعات ثم إعلان النجاح دون نقل بايت واحد. مسار واحد بقفل واحد، واستئناف من البايتات المتحقق منها، وكل تخطٍّ رسالة مرئية بسببها.</p>
+        <ul class="chips"><li>استئناف حقيقي</li><li>فحص مساحة قبل البدء</li></ul></article>
+      <article class="rel-card glass tz rv"><div class="rel-head"><span class="rel-tag">تشخيص صادق</span><div class="ic" style="margin:0" aria-hidden="true"><svg><use href="#i-lamp"/></svg></div></div>
+        <h3>كل حزمة تقول أين هي وما التالي</h3><p>الحالة، البايتات على القرص، المتوقع، الجذر المستخدم، وآخر خطأ وخطوته التالية — في تقرير واحد يشرح المشكلة قبل أن تسأل.</p>
+        <ul class="chips"><li>حقيقة لكل ملف</li><li>سبب وخطوة تالية</li></ul></article>
+      <article class="rel-card glass tz rv"><div class="rel-head"><span class="rel-tag">لطالب العلم</span><div class="ic" style="margin:0" aria-hidden="true"><svg><use href="#i-book"/></svg></div></div>
+        <h3>كتب الشاملة تفتح أخيراً</h3><p>٨٬٥٨٩ كتاباً في ٤٠ علماً وثمانية مسارات — تُنزَّل كتاباً كتاباً باختيارك، وتُفتح بتقليب ورقي وقراءة صوتية طبيعية دون إنترنت.</p>
+        <ul class="chips"><li>٨٬٥٨٩ كتاباً</li><li>كتاب واحد في كل مرة</li></ul></article>
+    </div>
+  </div>
+</section>
 
-  var $ = function (id) { return document.getElementById(id); };
-  var show = function (id) { $(id).classList.remove("hidden"); };
-  var hide = function (id) { $(id).classList.add("hidden"); };
-  var ua = navigator.userAgent || "";
-  var params = new URLSearchParams(location.search);
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
-  var android = /Android/i.test(ua);
-  var inApp = params.get("webview") === "1" || IN_APP.test(ua);
-  var mode = ios ? "ios" : (inApp ? "webview" : (android ? "android" : (/Mobile|Tablet/i.test(ua) ? "android" : "desktop")));
-  var auto = params.get("auto") !== "0";
-  var apkUrl = APK, started = false, navStarted = false;
-  var arDigits = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-  document.body.setAttribute("data-mode", mode);
+<!-- ================= SHAMELA & STUDENT OF KNOWLEDGE SANCTUARY ================= -->
+<section class="sec" id="shamela" aria-labelledby="sh-lib-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">خزانة التراث الإسلامي في جيبك</span>
+      <h2 class="display" id="sh-lib-h">«المكتبة الشاملة» وبوابة <em>طالب العلم</em></h2>
+      <p class="sec-lead">أمهات كتب التراث والعلوم الشرعية مفهرسة ومضبوطة بين يديك — تقرؤها بتقليب ورقي مريح للعين أو تستمع إليها بصوت عربي طبيعي دون إنترنت.</p>
+    </div>
 
-  if (CFG.PLAY_STORE_LIVE && /^https:\/\/play\.google\.com\//.test(CFG.PLAY_STORE_URL || "")) { $("play").href = CFG.PLAY_STORE_URL; show("play"); }
-  $("alt").href = SB_APK;
+    <div class="shamela-shell glass tz rv">
+      <span class="corner tl" aria-hidden="true"><svg><use href="#i-corner"/></svg></span><span class="corner tr" aria-hidden="true"><svg><use href="#i-corner"/></svg></span>
 
-  function copyText(text, btn, done) {
-    function fallback() {
-      try {
-        var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand && document.execCommand("copy"); document.body.removeChild(ta);
-        if (ok) { btn.textContent = done; return; }
-      } catch (e) {}
-      window.prompt("انسخ الرابط:", text);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { btn.textContent = done; }, fallback);
-    } else fallback();
-  }
+      <div class="sh-metrics" aria-label="إحصاءات المكتبة الشاملة">
+        <div class="sh-stat"><strong><bdi class="num">٨٬٥٨٩</bdi></strong><span>كتاباً محققاً في خزانة الشاملة</span></div>
+        <div class="sh-stat"><strong><bdi class="num">٤٠</bdi> قسماً</strong><span>في العلوم الشرعية واللغوية والتاريخ</span></div>
+        <div class="sh-stat"><strong><bdi class="num">٢١</bdi> موسوعة</strong><span>تفسير وإعراب وغريب مربوطة بالآيات</span></div>
+        <div class="sh-stat"><strong><bdi class="num">٥٢</bdi> كتاباً</strong><span>تأسيسياً مفهرساً للانطلاق السريع</span></div>
+      </div>
 
-  /** Non-destructive auto download: hidden <a download> click; location.assign only if no navigation started. */
-  function startDownload() {
-    if (started || !auto) return; started = true;
-    try { if (sessionStorage.getItem("wird_dl") === "1") { $("bar").classList.add("done"); return; } sessionStorage.setItem("wird_dl", "1"); } catch (e) {}
-    $("bar").classList.add("done");
-    $("title").textContent = "بدأ تحميل حسن الصحبة ✓";
-    $("lead").textContent = "تابع التحميل من شريط الإشعارات. لم يبدأ؟ اضغط الزر الذهبي بالأسفل.";
-    var url = apkUrl;
-    try {
-      var a = document.createElement("a"); a.href = url; a.setAttribute("download", DLNAME); a.rel = "noopener";
-      a.style.display = "none"; document.body.appendChild(a); a.click();
-    } catch (e) {}
-    setTimeout(function () { if (!navStarted) window.location.assign(url); }, FALLBACK_MS);
-  }
-  window.addEventListener("beforeunload", function () { navStarted = true; });
-  window.addEventListener("pagehide", function () { navStarted = true; });
+      <div class="tracks-wrap">
+        <span class="tracks-label">ثمانية مسارات علمية منظّمة لطالب العلم والقارئ اليومي</span>
+        <ul class="tracks" aria-label="مسارات العلوم الشرعية">
+          <li><i>۞</i> التفسير وعلوم القرآن</li>
+          <li><i>ﷺ</i> الحديث الشريف وعلومه</li>
+          <li><i>☪</i> العقيدة والتوحيد</li>
+          <li><i>⚖</i> الفقه وأصوله والفتاوى</li>
+          <li><i>✎</i> المتون العلمية</li>
+          <li><i>✦</i> السيرة والتاريخ والتراجم</li>
+          <li><i>ض</i> اللغة والنحو والأدب</li>
+          <li><i>❀</i> الرقائق والآداب والأذكار</li>
+        </ul>
+        <div class="madhhabs" aria-label="المذاهب الفقهية">
+          <span>الفقه الحنفي</span>
+          <span>الفقه المالكي</span>
+          <span>الفقه الشافعي</span>
+          <span>الفقه الحنبلي</span>
+          <span>الفقه العام وأصوله</span>
+        </div>
+      </div>
 
-  $("copysha").addEventListener("click", function () { copyText(($("sha").textContent || "").replace("SHA-256 ", ""), $("copysha"), "تم ✓"); });
-  $("copy").addEventListener("click", function () { copyText(ROOT + "apk/", $("copy"), "تم نسخ الرابط ✓"); });
-  $("share").addEventListener("click", function () {
-    if (navigator.share) navigator.share({ title: "حسن الصحبة", text: "تطبيق حسن الصحبة لأندرويد", url: ROOT }).catch(function () {});
-    else copyText(ROOT, $("share"), "تم نسخ الرابط ✓");
-  });
+      <div class="sh-grid">
+        <article class="sh-card">
+          <h3>فهرسة فورية وبحث عربي ذكي</h3>
+          <p>تفتح «بوابة طالب العلم» على مسار «ابدأ من هنا» و«الأهم لطالب العلم» (كصحيح البخاري ورياض الصالحين والأربعين النووية والمتون المعتمدة)، وتتوسع لتشمل <bdi class="num">٨٬٥٨٩</bdi> كتاباً من المكتبة الشاملة — تحمّل منها ما تشاء كتاباً بكتاب مع بحث فوري بالعنوان والمؤلف وسنة الوفاة.</p>
+          <figure class="sh-shot"><img src="assets/tour-6-library.webp" width="600" height="800" loading="lazy" decoding="async" alt="واجهة المكتبة الإسلامية وتبويب الكتب الشرعية في حسن الصحبة"></figure>
+        </article>
 
-  if (mode === "webview") {
-    // Gesture-safe: NEVER auto-fire intent:// (blocked without a user gesture -> ERR_UNKNOWN_URL_SCHEME); the user taps.
-    show("webview"); $("bar").classList.add("done");
-    $("title").textContent = "افتح الرابط في المتصفح لإتمام التحميل";
-  } else if (mode === "ios") {
-    show("ios"); hide("cta"); hide("alt"); hide("steps"); $("bar").classList.add("done");
-    $("title").textContent = "حسن الصحبة — لأجهزة أندرويد";
-  } else if (mode === "desktop") {
-    show("desktop"); $("bar").classList.add("done");
-  } else {
-    setTimeout(startDownload, AUTO_MS);
-  }
+        <article class="sh-card">
+          <h3>تقليب ورقي أصيل وقراءة صوتية طبيعية</h3>
+          <p>اقرأ بتقليب صفحات يحاكي الكتاب المطبوع مع أرقام الجزء والصفحة (ج / ص) وحواشٍ سفلية تفتح بلمسة دون مغادرة موضعك. وبلمسة زرّ يستكمل المُقرئ الصوتي العربي القراءة بصوت طبيعي مع التشكيل التلقائي وتظليل الجملة المقروءة والتحكم في السرعة ومؤقّت النوم — دون إنترنت.</p>
+          <figure class="sh-shot"><img src="assets/tour-7-shamela.webp" width="600" height="800" loading="lazy" decoding="async" alt="قراءة التفاسير وكتب التراث بخط عربي واضح ومريح للعين"></figure>
+        </article>
 
-  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-  function derToRaw(der) {
-    var i = 0; if (der[i++] !== 0x30) throw new Error("sig");
-    var len = der[i++]; if (len & 0x80) i += len & 0x7f;
-    var out = new Uint8Array(64);
-    for (var k = 0; k < 2; k++) {
-      if (der[i++] !== 0x02) throw new Error("sig");
-      var l = der[i++], v = der.slice(i, i + l); i += l;
-      while (v.length > 32 && v[0] === 0) v = v.slice(1);
-      if (v.length > 32) throw new Error("sig");
-      out.set(v, k * 32 + (32 - v.length));
-    }
-    return out;
-  }
-  /** Verifies the detached ECDSA P-256 / SHA-256 signature of a channel.json exactly like the app does. */
-  function verify(text) {
-    var i = text.lastIndexOf(MARKER);
-    if (i <= 0 || text.slice(-TRAILER.length) !== TRAILER) return Promise.reject(new Error("envelope"));
-    var sig = text.slice(i + MARKER.length, text.length - TRAILER.length);
-    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(sig)) return Promise.reject(new Error("sig encoding"));
-    var json = JSON.parse(text);
-    if (!json.signatures || json.signatures.ecdsa_p256 !== sig) return Promise.reject(new Error("sig block"));
-    return crypto.subtle.importKey("spki", b64(SPKI), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])
-      .then(function (key) {
-        return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(b64(sig)), new TextEncoder().encode(text.slice(0, i) + "\n}"));
-      }).then(function (ok) {
-        if (!ok) throw new Error("signature invalid");
-        var l = json.latest || {};
-        if (json.schema !== 2 || json.channel !== "wird") throw new Error("schema");
-        if (!(Date.parse(json.expires_at) > Date.now())) throw new Error("expired");
-        if (!/^[0-9a-f]{64}$/.test(l.sha256 || "") || l.cert_sha256 !== CERT) throw new Error("latest");
-        return json;
-      });
-  }
-  function fetchVerified(urls, errs) {
-    if (!urls.length) return Promise.reject(new Error(errs.join("; ")));
-    var u = urls[0];
-    return fetch(u, { cache: "no-store", credentials: "omit" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then(verify)
-      .catch(function (e) { errs.push(u + ": " + e.message); return fetchVerified(urls.slice(1), errs); });
-  }
-  function showVerified(ch) {
-    var l = ch.latest, mib = arDigits((l.bytes / 1048576).toFixed(1));
-    $("ver").textContent = "الإصدار: " + arDigits(l.name || l.code);
-    $("size").textContent = "الحجم: " + mib + " م.ب";
-    $("sha").textContent = "SHA-256 " + l.sha256;
-    if (TRUSTED_APK.test(l.apk_url || "")) { apkUrl = l.apk_url; $("cta").href = apkUrl; }
-    $("cta").textContent = "تحميل التطبيق الآن (APK · " + mib + " م.ب)";
-    $("badge").className = "badge"; $("badge").textContent = "تم التحقق من التوقيع الرقمي للمطور ✓";
-  }
-  function showUnverified(msg) {
-    $("badge").className = "badge bad"; $("badge").textContent = "تعذّر التحقق من التوقيع الآن";
-    if (window.console) console.warn("wird channel:", msg);
-  }
-  if (!window.crypto || !crypto.subtle || typeof fetch !== "function" || typeof TextEncoder !== "function") { showUnverified("no WebCrypto"); return; }
-  fetchVerified([LOCAL, SB], []).then(showVerified).catch(function (e) { showUnverified(e.message); });
-})();
-</script>
+        <article class="sh-card">
+          <h3><bdi class="num">٢١</bdi> موسوعة قرآنية مربوطة بكل آية</h3>
+          <p>الطبري، ابن كثير، القرطبي، السعدي، البغوي، التحرير والتنوير، أضواء البيان، المختصر، الجلالين، وإعراب القرآن للدعاس والجدول، وغريب القرآن، وموسوعة القراءات، إلى جانب <bdi class="num">١٠</bdi> كتب مصوّرة منتقاة — تصفّحها من المكتبة أو افتحها فوراً بلمسة مطوّلة على أي آية.</p>
+          <figure class="sh-shot"><img src="assets/td-tafsir.webp" width="420" height="562" loading="lazy" decoding="async" alt="بطاقة التفسير المربوط بالآية من أمهات كتب التفسير"></figure>
+        </article>
+      </div>
+
+      <div class="sh-foot">
+        <p><b>مساحتك تحت أمرك:</b> لا يفرض التطبيق تنزيل غيغابايتات دفعةً واحدة؛ تحمّل الكتاب أو التفسير الذي تريده بضغطة واحدة ليبقى معك دون إنترنت متى شئت.</p>
+        <a class="btn btn-gold btn-sm" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>حمّل التطبيق واستكشف المكتبة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENTO ================= -->
+<section class="sec" id="features" aria-labelledby="fh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">صُوَر حقيقية من الإصدار الجديد</span>
+      <h2 class="display" id="fh">كل ما تحتاجه <em>في صحبة القرآن</em></h2>
+      <p class="sec-lead">لا صور توضيحية ولا وعود — هذه شاشات التطبيق كما ستراها على هاتفك.</p>
+    </div>
+
+    <div class="bento">
+      <!-- 1 Tasmee -->
+      <article class="tile glass tz t-a tile-pad rv" aria-labelledby="b1">
+        <span class="corner tl" aria-hidden="true"><svg><use href="#i-corner"/></svg></span><span class="corner tr" aria-hidden="true"><svg><use href="#i-corner"/></svg></span>
+        <div class="ic" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+        <h3 id="b1">تسميع يسمعك كلمةً بكلمة</h3>
+        <p class="lead">اقرأ من حفظك، فتتوهّج الكلمة التي تنطقها على صفحة المصحف نفسها — في كل المصاحف، ودون إنترنت.</p>
+        <div class="trio" style="grid-template-columns:1fr 1fr">
+          <figure class="zoom"><img src="assets/hl-error.webp" width="560" height="348" loading="lazy" decoding="async" alt="كلمة أخطأ فيها القارئ مظلّلة بالأحمر في مصحف التجويد الملوّن"><figcaption>الخطأ بالأحمر فوراً</figcaption></figure>
+          <figure class="zoom"><img src="assets/hl-tajweed.webp" width="560" height="344" loading="lazy" decoding="async" alt="الكلمة الحالية مظلّلة بالذهبي مع بقاء ألوان التجويد"><figcaption>ألوان التجويد تبقى ظاهرة</figcaption></figure>
+          <figure class="zoom"><img src="assets/hl-madani.webp" width="560" height="431" loading="lazy" decoding="async" alt="تظليل الكلمة في مصحف المدينة"><figcaption>مصحف المدينة</figcaption></figure>
+          <figure class="zoom"><img src="assets/hl-shamarly.webp" width="560" height="348" loading="lazy" decoding="async" alt="تظليل الكلمة في مصحف الشمرلي"><figcaption>مصحف الشمرلي</figcaption></figure>
+        </div>
+        <ul class="chips">
+          <li><i class="i-gold"></i>توهّج ذهبي للكلمة الحالية</li>
+          <li><i class="i-red"></i>تنبيه الخطأ بالأحمر القاني</li>
+          <li><i class="i-amber"></i>ألوان التجويد لا تختفي</li>
+          <li><i class="i-green"></i>الحفظ الغيبي: تُخفى الكلمات حتى تقرأها</li>
+          <li>تصحيح بصوت القارئ</li>
+          <li>يتسامح إذا أعدت أول الجملة</li><li>حساب تسميع شخصي على جهازك</li>
+        </ul>
+      </article>
+
+      <!-- 2 Mushaf gallery -->
+      <article class="tile glass tz t-b tile-pad rv" aria-labelledby="b2">
+        <div class="ic" aria-hidden="true"><svg><use href="#i-book"/></svg></div>
+        <h3 id="b2">شكل المصحف كما تحب</h3>
+        <p class="lead">مصاحف كاملة بطبعاتها المعتمدة، تتنقّل بينها بضغطة وتقلّب صفحاتها كالورق.</p>
+        <div class="fan">
+          <figure><img src="assets/pg-qiraat.webp" width="340" height="549" loading="lazy" decoding="async" alt="صفحة من مصحف القراءات العشرين"><figcaption>القراءات العشرين</figcaption></figure>
+          <figure><img src="assets/pg-madani.webp" width="340" height="549" loading="lazy" decoding="async" alt="صفحة من مصحف المدينة"><figcaption>مصحف المدينة</figcaption></figure>
+          <figure><img src="assets/pg-shamarly.webp" width="340" height="549" loading="lazy" decoding="async" alt="صفحة من مصحف الشمرلي"><figcaption>الشمرلي</figcaption></figure>
+          <figure><img src="assets/pg-tajweed.webp" width="340" height="549" loading="lazy" decoding="async" alt="صفحة من مصحف التجويد الملوّن"><figcaption>التجويد الملوّن</figcaption></figure>
+        </div>
+        <ul class="chips">
+          <li>مصحف المدينة <bdi class="num">١٤٠٥</bdi> · <bdi class="num">١٤٢١</bdi> · <bdi class="num">١٤٤٠</bdi></li>
+          <li>التجويد الملوّن (دار المعرفة)</li>
+          <li>الشمرلي <bdi class="num">٥٢١</bdi> صفحة</li>
+          <li><bdi class="num">٢٠</bdi> رواية</li>
+          <li>تقليب ثلاثي الأبعاد</li>
+          <li>ملء الشاشة بسحبة</li>
+        </ul>
+      </article>
+
+      <!-- 3 Tadabbur -->
+      <article class="tile glass tz t-c tile-pad rv" aria-labelledby="b3">
+        <div class="ic" aria-hidden="true"><svg><use href="#i-lamp"/></svg></div>
+        <h3 id="b3">نافذة تدبّر بأربع لوحات</h3>
+        <p class="lead">اضغط مطولاً على أي آية: التفسير، والقراءات، والمتشابهات، والمكتبة — ثم انتقل بضغطة وعُد إلى موضعك.</p>
+        <div class="trio">
+          <figure class="zoom"><img src="assets/td-tafsir.webp" width="420" height="562" loading="lazy" decoding="async" alt="لوحة التفسير الميسّر وغريب الكلمات"><figcaption>تفسير ميسّر</figcaption></figure>
+          <figure class="zoom"><img src="assets/td-qiraat.webp" width="420" height="562" loading="lazy" decoding="async" alt="لوحة القراءات العشر مع أسماء القرّاء"><figcaption>القراءات العشر</figcaption></figure>
+          <figure class="zoom"><img src="assets/td-twins.webp" width="420" height="562" loading="lazy" decoding="async" alt="لوحة المتشابهات مع الفروق ملوّنة والضابط"><figcaption>متشابهات</figcaption></figure>
+        </div>
+        <ul class="chips">
+          <li><i class="i-green"></i>فروق المتشابهات بالألوان</li>
+          <li>ضابط يعينك على الحفظ</li>
+          <li>انتقال بضغطة وعودة</li>
+        </ul>
+      </article>
+
+      <!-- 4 Sequential linking -->
+      <article class="tile glass tz t-d tile-pad rv" aria-labelledby="b4">
+        <div class="ic" aria-hidden="true"><svg><use href="#i-link"/></svg></div>
+        <h3 id="b4">الربط التتابعي لحفظ متين</h3>
+        <p class="lead">اضغط مطولاً على آية البداية ثم النهاية — ولو في صفحة أخرى — واسمع الآيات تُربط ببعضها حتى تثبت.</p>
+        <p class="seq" aria-label="آية ١ مع ٢، ثم ٢ مع ٣، ثم ٣ مع ٤"><span>١+٢</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>٢+٣</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>٣+٤</span></p>
+        <div class="pair">
+          <figure class="zoom"><img src="assets/ln-range.webp" width="460" height="612" loading="lazy" decoding="async" alt="نطاق من الآيات محدّد في سورة البقرة مع شريط الأدوات العائم"><figcaption>حدّد النطاق بضغطة مطوّلة</figcaption></figure>
+          <figure class="zoom"><img src="assets/ln-sheet.webp" width="460" height="612" loading="lazy" decoding="async" alt="لوحة الصوت بتبويباتها الثلاثة مفتوحة على الربط التتابعي"><figcaption>لوحة صوت بثلاثة تبويبات</figcaption></figure>
+        </div>
+        <ul class="chips">
+          <li>التلاوة والتكرار</li><li>الربط التتابعي</li><li>القارئ والحفظ</li><li><bdi class="num">٨٩</bdi> قارئاً + قرّاء القراءات</li>
+        </ul>
+      </article>
+
+      <!-- 5 Prayer -->
+      <article class="tile glass tz t-e tile-pad rv" aria-labelledby="b5">
+        <div class="ic" aria-hidden="true"><svg><use href="#i-moon"/></svg></div>
+        <h3 id="b5">مواقيت زجاجية، استوديو الأذان، ومواسم الهجرة</h3>
+        <p class="lead">الصلاة القادمة والعدّ التنازلي، الشروق والضحى والثلث الأخير، استوديو لتخصيص صوت الأذان، و<bdi class="num">١٦</bdi> موسماً هجرياً مع منبّه السحور.</p>
+        <figure class="zoom" style="margin:16px 0 0"><img src="assets/pr-panel.webp" width="720" height="409" loading="lazy" decoding="async" alt="لوحة مواقيت الصلاة الزجاجية: الفجر والعد التنازلي ووقت التهجد ومواقيت اليوم"></figure>
+        <div class="widgets">
+          <img class="w-wide" src="assets/wg-1.webp" width="560" height="327" loading="lazy" decoding="async" alt="ودجة المواقيت بالحجم الكبير">
+          <img src="assets/wg-45.webp" width="380" height="410" loading="lazy" decoding="async" alt="ودجتان صغيرتان للصلاة القادمة">
+          <div style="display:grid;gap:10px"><img src="assets/wg-3.webp" width="360" height="227" loading="lazy" decoding="async" alt="ودجة المواقيت بالحجم المتوسط"><img src="assets/wg-2.webp" width="560" height="210" loading="lazy" decoding="async" alt="ودجة المواقيت العريضة"></div>
+        </div>
+        <ul class="chips">
+          <li>موقعك من هاتفك مباشرة</li><li>الفجر والقيام والثلث الأخير</li><li>ضبط التاريخ الهجري وكل صلاة</li><li>استوديو تخصيص الأذان وقصّه</li><li><bdi class="num">١٦</bdi> موسماً هجرياً ومنبّه سحور</li><li><bdi class="num">٥</bdi> ودجات للشاشة الرئيسية</li>
+        </ul>
+      </article>
+
+      <!-- 6 Tools -->
+      <article class="tile glass tz t-f tile-pad rv" aria-labelledby="b6">
+        <div class="ic" aria-hidden="true"><svg><use href="#i-compass"/></svg></div>
+        <h3 id="b6">قبلة وزكاة وأذكار في جيبك</h3>
+        <p class="lead">بوصلة قبلة دقيقة تُرشدك للمعايرة، وإن تعذّرت البوصلة دلّتك الشمس والقمر. وحاسبة زكاة وفق دار الإفتاء.</p>
+        <div class="pair">
+          <figure class="zoom"><img src="assets/tl-qiblah.webp" width="440" height="642" loading="lazy" decoding="async" alt="بوصلة القبلة تشير إلى الكعبة مع خيار الشمس والقمر"><figcaption>القبلة</figcaption></figure>
+          <figure class="zoom"><img src="assets/tl-zakat.webp" width="440" height="642" loading="lazy" decoding="async" alt="حاسبة الزكاة: الزروع والثمار ونتيجة الزكاة الواجبة"><figcaption>حاسبة الزكاة</figcaption></figure>
+        </div>
+        <ul class="chips">
+          <li>نصاب <bdi class="num">٨٥</bdi> جرامًا عيار <bdi class="num">٢١</bdi> أو <bdi class="num">٢٤</bdi>، أو الفضة</li>
+          <li>ذهب ونقد وأسهم وتجارة وزروع</li><li>تذكير بالحول</li><li>مصارف الزكاة الثمانية</li>
+          <li>حصن المسلم</li><li><bdi class="num">٢١</bdi> إذاعة قرآن</li><li>مكتبة التفاسير والكتب</li>
+        </ul>
+      </article>
+
+      <!-- 7 Theme studio -->
+      <article class="tile glass tz t-g tile-pad rv" aria-labelledby="b7">
+        <span class="corner tl" aria-hidden="true"><svg><use href="#i-corner"/></svg></span><span class="corner tr" aria-hidden="true"><svg><use href="#i-corner"/></svg></span>
+        <div class="g-in">
+          <div>
+            <div class="ic" aria-hidden="true"><svg><use href="#i-palette"/></svg></div>
+            <h3 id="b7">استوديو المظهر: زجاج على ذوقك</h3>
+            <p class="lead">ثيمات مستوحاة من فنون العمارة الإسلامية، أو صورتك الخاصة خلف بطاقات زجاجية شفافة — مع عشرة ألوان تمييز، واستخراج اللون من الصورة، وأيقونة بالخط الديواني.</p>
+            <ul class="chips">
+              <li><i style="background:#0f6b4f"></i>الزمرد الملكي</li><li><i style="background:#9b1c34"></i>الياقوت الدمشقي</li><li><i style="background:#1d3f8c"></i>اللازورد الأندلسي</li><li><i style="background:linear-gradient(135deg,#e8c48a,#7a5a3a)"></i>الخلفية المصوّرة</li>
+            </ul>
+          </div>
+          <div class="swatches">
+            <figure class="swatch"><img src="assets/th-emerald.webp" width="360" height="480" loading="lazy" decoding="async" alt="التطبيق بثيم الزمرد الملكي"><figcaption>الزمرد الملكي</figcaption></figure>
+            <figure class="swatch"><img src="assets/th-ruby.webp" width="360" height="480" loading="lazy" decoding="async" alt="التطبيق بثيم الياقوت الدمشقي"><figcaption>الياقوت الدمشقي</figcaption></figure>
+            <figure class="swatch"><img src="assets/th-cobalt.webp" width="360" height="480" loading="lazy" decoding="async" alt="التطبيق بثيم اللازورد الأندلسي"><figcaption>اللازورد الأندلسي</figcaption></figure>
+            <figure class="swatch"><img src="assets/th-photo.webp" width="360" height="480" loading="lazy" decoding="async" alt="التطبيق بالخلفية المصوّرة وبطاقات زجاجية"><figcaption>الخلفية المصوّرة</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WALKTHROUGH ================= -->
+<section class="sec" id="tour" aria-labelledby="th">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">جولة في دقيقة</span>
+      <h2 class="display" id="th">شاهد التطبيق <em>من الداخل</em></h2>
+      <p class="sec-lead">اختر ما يهمّك، وشاهد الشاشة الحقيقية وخطوات استخدامها.</p>
+    </div>
+    <div class="tour glass tz rv">
+      <div class="tabs" role="tablist" aria-label="أقسام الجولة">
+        <button class="tab" role="tab" id="tab0" aria-selected="true" aria-controls="guide" tabindex="0"><svg aria-hidden="true"><use href="#i-book"/></svg>المصاحف والقراءة</button>
+        <button class="tab" role="tab" id="tab1" aria-selected="false" aria-controls="guide" tabindex="-1"><svg aria-hidden="true"><use href="#i-mic"/></svg>التسميع وحساب الحفظ</button>
+        <button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="guide" tabindex="-1"><svg aria-hidden="true"><use href="#i-book"/></svg>المكتبة الشاملة وطالب العلم</button>
+        <button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="guide" tabindex="-1"><svg aria-hidden="true"><use href="#i-lamp"/></svg>التدبّر والمتشابهات</button>
+                <button class="tab" role="tab" id="tab4" aria-selected="false" aria-controls="guide" tabindex="-1"><svg aria-hidden="true"><use href="#i-bell"/></svg>استوديو الأذان والمواسم الهجرية</button>
+              </div>
+      <div class="tour-body">
+        <div class="tour-shot"><div class="screen"><img id="tutImg" src="assets/tour-1-mushaf.webp" width="600" height="800" loading="lazy" decoding="async" alt="لوحة «العرض والمصاحف» في حسن الصحبة: اختيار شكل المصحف ولون الورق وتخطيط الصفحة"></div></div>
+        <div class="guide" id="guide" role="tabpanel" aria-labelledby="tab0" tabindex="0">
+          <h3 id="gTitle">اختر مصحفك واقرأ بخشوع</h3>
+          <p class="gl" id="gLead">مصاحف كاملة بطبعاتها المعتمدة، ولون ورق وتخطيط يناسب عينيك.</p>
+          <ol class="steps" id="gSteps">
+            <li><div><b>افتح «العرض والمصاحف»</b><span>من شريط المصحف، لتجد كل المصاحف المتاحة في مكان واحد.</span></div></li>
+            <li><div><b>اختر شكل المصحف</b><span>المدينة بطبعاته، أو التجويد الملوّن، أو الشمرلي، أو القراءات العشرين.</span></div></li>
+            <li><div><b>اضبط القراءة على راحتك</b><span>لون الورق: نهاري أو كريمي أو عتيق أو ليلي، وملء الشاشة أو صفحة واحدة.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section class="sec" id="install" aria-labelledby="ih">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <span class="kicker">أقل من دقيقة</span>
+      <h2 class="display" id="ih">التثبيت في <em>ثلاث خطوات</em></h2>
+    </div>
+    <div class="install">
+      <div class="istep glass rv"><div class="n">١</div><h3>حمّل التطبيق</h3><p>اضغط الزر الذهبي، وسيبدأ التحميل مباشرةً دون أي صفحات وسيطة.</p></div>
+      <div class="istep glass rv"><div class="n">٢</div><h3>افتح الملف واسمح بالتثبيت</h3><p>افتحه من شريط الإشعارات. إن طلب الهاتف الإذن فاختر «السماح من هذا المصدر» ثم «تثبيت».</p></div>
+      <div class="istep glass rv"><div class="n">٣</div><h3>إن ظهر تنبيه Play Protect</h3><p>اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال». يظهر هذا التنبيه مع أي تطبيق يُثبَّت من خارج المتجر.</p></div>
+    </div>
+    <div class="install-cta"><a class="btn btn-gold btn-lg" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>حمّل حسن الصحبة مجاناً</a></div>
+    <p class="dl-note" style="text-align:center;margin-top:12px">لم يبدأ التحميل؟ <a data-retry href="https://github.com/silveramras-creator/wird-ota/releases/download/v1.6.0/wird-1600.apk">اضغط هنا للمحاولة مرة أخرى</a></p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" aria-labelledby="qh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+      <h2 class="display" id="qh">أسئلة <em>شائعة</em></h2>
+    </div>
+    <div class="faq">
+      <details class="rv" open><summary>هل التطبيق مجاني فعلاً؟</summary><p>نعم، مجاني بالكامل وللأبد، بلا إعلانات ولا اشتراكات ولا مزايا مدفوعة. هو صدقة جارية نرجو بها وجه الله.</p></details>
+      <details class="rv"><summary>كيف تصلني التحديثات؟</summary><p>تلقائياً. حين يصدر إصدار جديد يُعلمك التطبيق ويثبّته بضغطة، ويتأكد من سلامة الملف قبل تثبيته — فلا تحتاج إلى زيارة الموقع مرة أخرى.</p></details>
+            <details class="rv"><summary>ما الكتب المتاحة في «المكتبة الشاملة» وبوابة طالب العلم؟ وهل تملأ ذاكرة الهاتف؟</summary><p>تضم البوابة <bdi class="num">٥٢</bdi> كتاباً تأسيسياً مفهرساً للبدء السريع، وتتصل بخزانة المكتبة الشاملة الكاملة (<bdi class="num">٨٬٥٨٩</bdi> كتاباً في <bdi class="num">٤٠</bdi> قسماً علمياً) إلى جانب <bdi class="num">٢١</bdi> موسوعة تفسير وإعراب وغريب و<bdi class="num">١٠</bdi> كتب مصوّرة، مع قراءة صوتية طبيعية دون إنترنت. ولا يستهلك التطبيق مساحة جهازك إلا بالكتب التي تختار تنزيلها بنفسك.</p></details>
+      <details class="rv"><summary>كيف أخصّص صوت الأذان أو منبّه الفجر والسحور؟</summary><p>من إعدادات الصلاة افتح «استوديو الأذان المخصّص»، واختر أي ملف صوتي من هاتفك لتحديد بداية المقطع ونهايته والتدرّج الصوتي الهادئ وتعيينه للفجر أو لسائر الصلوات، كما تتوفر نغمة افتراضية هادئة لمنبّهات الفجر والسحور والقيام.</p></details>
+      <details class="rv"><summary>هل يعمل دون إنترنت؟</summary><p>نعم. المصحف والتسميع الصوتي والأذان والأذكار والقبلة والزكاة تعمل كلها دون إنترنت. تحتاج الاتصال فقط لتحميل ما تختاره من تلاوات أو كتب أو مصاحف إضافية، ثم تبقى معك.</p></details>
+      <details class="rv"><summary>هل يطّلع أحد على صوتي أو بياناتي؟</summary><p>لا. التسميع يحدث على هاتفك وحده ولا يُرسَل صوتك إلى أي مكان. لا حسابات ولا تتبّع ولا إعلانات. التفاصيل في <a href="privacy/">سياسة الخصوصية</a>.</p></details>
+      <details class="rv"><summary>لماذا يظهر تنبيه Play Protect؟</summary><p>لأن التطبيق يُحمَّل من موقعه الرسمي لا من المتجر. اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال»، وسيعمل التطبيق ويتحدّث تلقائياً بعدها.</p></details>
+      <details class="rv"><summary>هل يتوفر للآيفون؟</summary><p>حسن الصحبة متاح حالياً لأجهزة أندرويد. يمكنك مشاركة الرابط مع من يستخدم أندرويد لتنال أجر الدلالة على الخير.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHARE ================= -->
+<section class="sec" id="share" aria-labelledby="sh">
+  <div class="wrap">
+    <div class="share glass tz rv">
+      <span class="corner tl" aria-hidden="true"><svg><use href="#i-corner"/></svg></span><span class="corner tr" aria-hidden="true"><svg><use href="#i-corner"/></svg></span>
+      <h2 class="hadith" id="sh">«الدالُّ على الخير كفاعله»<small>رواه الترمذي</small></h2>
+      <p class="lead">كل آية يتلوها أو يحفظها من دللته على حسن الصحبة لك مثل أجرها بإذن الله. شارك الرابط مع أهلك وأصحابك.</p>
+      <div class="acts">
+        <button class="btn btn-gold" type="button" data-share><svg aria-hidden="true"><use href="#i-share"/></svg>شارك الرابط</button>
+        <button class="btn btn-ghost" type="button" data-qr><svg aria-hidden="true"><use href="#i-qr"/></svg>اعرض رمز المسح</button>
+        <button class="btn btn-ghost" type="button" data-copy-site><svg aria-hidden="true"><use href="#i-copy"/></svg>انسخ الرابط</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/emblem-96.webp" width="96" height="98" loading="lazy" alt=""><span>حسن الصحبة</span></a>
+    <p>صدقة جارية — نسأل الله أن يتقبّلها وأن ينفع بها.</p>
+    <nav aria-label="روابط"><a href="apk/">صفحة التحميل</a><a href="privacy/">سياسة الخصوصية</a><a href="#faq">أسئلة شائعة</a></nav>
+  </div>
+</footer>
+
+<dialog class="qr" id="qrModal" aria-labelledby="qrh">
+  <div class="qr-card">
+    <h3 id="qrh">امسح الرمز بكاميرا الهاتف</h3>
+    <p>يفتح موقع حسن الصحبة لتحميل التطبيق مجاناً.</p>
+    <div class="qr-box" role="img" aria-label="رمز مسح يفتح موقع حسن الصحبة"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#062419" d="M2 2h7v1h-7zM11 2h2v1h-2zM16 2h8v1h-8zM25 2h1v1h-1zM27 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM16 4h4v1h-4zM21 4h1v1h-1zM23 4h2v1h-2zM27 4h4v1h-4zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM19 6h2v1h-2zM23 6h3v1h-3zM28 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h1v1h-1zM18 7h4v1h-4zM23 7h1v1h-1zM26 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM12 9h2v1h-2zM16 9h1v1h-1zM21 9h1v1h-1zM23 9h5v1h-5zM29 9h2v1h-2zM5 10h2v1h-2zM8 10h2v1h-2zM11 10h1v1h-1zM13 10h2v1h-2zM22 10h2v1h-2zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM35 10h2v1h-2zM2 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM17 11h3v1h-3zM21 11h5v1h-5zM27 11h1v1h-1zM34 11h1v1h-1zM36 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h3v1h-3zM27 12h1v1h-1zM31 12h3v1h-3zM35 12h2v1h-2zM38 12h1v1h-1zM2 13h1v1h-1zM9 13h1v1h-1zM14 13h2v1h-2zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h2v1h-2zM31 13h4v1h-4zM36 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM18 14h2v1h-2zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM32 14h2v1h-2zM35 14h1v1h-1zM37 14h2v1h-2zM3 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM26 15h2v1h-2zM29 15h3v1h-3zM34 15h1v1h-1zM36 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h3v1h-3zM12 16h1v1h-1zM14 16h3v1h-3zM19 16h4v1h-4zM25 16h2v1h-2zM29 16h2v1h-2zM32 16h2v1h-2zM35 16h4v1h-4zM3 17h1v1h-1zM10 17h1v1h-1zM13 17h6v1h-6zM20 17h1v1h-1zM22 17h2v1h-2zM25 17h1v1h-1zM29 17h1v1h-1zM31 17h6v1h-6zM38 17h1v1h-1zM2 18h2v1h-2zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h2v1h-2zM15 18h2v1h-2zM18 18h3v1h-3zM23 18h1v1h-1zM27 18h2v1h-2zM32 18h1v1h-1zM36 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM35 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM11 20h2v1h-2zM15 20h1v1h-1zM21 20h4v1h-4zM26 20h5v1h-5zM33 20h1v1h-1zM35 20h1v1h-1zM38 20h1v1h-1zM4 21h1v1h-1zM9 21h4v1h-4zM16 21h1v1h-1zM18 21h5v1h-5zM27 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM33 21h3v1h-3zM2 22h2v1h-2zM5 22h4v1h-4zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h6v1h-6zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h2v1h-2zM37 22h2v1h-2zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM9 23h5v1h-5zM15 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM25 23h3v1h-3zM29 23h3v1h-3zM33 23h4v1h-4zM3 24h2v1h-2zM8 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM34 24h1v1h-1zM38 24h1v1h-1zM7 25h1v1h-1zM9 25h2v1h-2zM12 25h1v1h-1zM15 25h2v1h-2zM21 25h2v1h-2zM24 25h2v1h-2zM27 25h1v1h-1zM29 25h2v1h-2zM33 25h1v1h-1zM35 25h2v1h-2zM38 25h1v1h-1zM2 26h7v1h-7zM11 26h2v1h-2zM16 26h3v1h-3zM20 26h3v1h-3zM26 26h2v1h-2zM30 26h4v1h-4zM35 26h1v1h-1zM38 26h1v1h-1zM2 27h2v1h-2zM10 27h3v1h-3zM14 27h2v1h-2zM17 27h3v1h-3zM22 27h3v1h-3zM27 27h2v1h-2zM32 27h1v1h-1zM34 27h4v1h-4zM2 28h2v1h-2zM5 28h1v1h-1zM7 28h4v1h-4zM12 28h3v1h-3zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h3v1h-3zM29 28h2v1h-2zM32 28h1v1h-1zM35 28h1v1h-1zM37 28h2v1h-2zM2 29h1v1h-1zM5 29h2v1h-2zM10 29h1v1h-1zM12 29h3v1h-3zM17 29h1v1h-1zM20 29h3v1h-3zM25 29h1v1h-1zM30 29h2v1h-2zM35 29h3v1h-3zM2 30h1v1h-1zM4 30h5v1h-5zM10 30h2v1h-2zM14 30h1v1h-1zM17 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM29 30h10v1h-10zM10 31h1v1h-1zM15 31h1v1h-1zM18 31h3v1h-3zM22 31h3v1h-3zM27 31h1v1h-1zM30 31h1v1h-1zM34 31h4v1h-4zM2 32h7v1h-7zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM19 32h2v1h-2zM24 32h4v1h-4zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h3v1h-3zM38 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h4v1h-4zM18 33h2v1h-2zM21 33h1v1h-1zM24 33h1v1h-1zM26 33h2v1h-2zM30 33h1v1h-1zM34 33h2v1h-2zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h2v1h-2zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h3v1h-3zM23 34h3v1h-3zM28 34h7v1h-7zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h4v1h-4zM17 35h1v1h-1zM21 35h1v1h-1zM23 35h2v1h-2zM26 35h1v1h-1zM28 35h1v1h-1zM32 35h2v1h-2zM35 35h2v1h-2zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM11 36h2v1h-2zM14 36h2v1h-2zM17 36h1v1h-1zM21 36h1v1h-1zM23 36h3v1h-3zM29 36h1v1h-1zM33 36h2v1h-2zM37 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h1v1h-1zM15 37h3v1h-3zM19 37h1v1h-1zM21 37h1v1h-1zM24 37h3v1h-3zM29 37h1v1h-1zM33 37h1v1h-1zM35 37h4v1h-4zM2 38h7v1h-7zM12 38h1v1h-1zM14 38h1v1h-1zM16 38h1v1h-1zM18 38h2v1h-2zM21 38h2v1h-2zM24 38h3v1h-3zM30 38h1v1h-1zM32 38h3v1h-3zM38 38h1v1h-1z"/></svg></div>
+    <div class="acts"><button class="btn btn-ghost btn-sm" type="button" data-copy-site>انسخ الرابط</button><button class="btn btn-gold btn-sm" type="button" data-qr-close>إغلاق</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div><b>بدأ التحميل ✓</b><span>افتح الملف من شريط الإشعارات ثم اضغط «تثبيت». إن ظهر تنبيه فاختر «التثبيت على أي حال».</span></div>
+  <button id="toastx" type="button" aria-label="إغلاق">×</button>
+</div>
+
+<script>window.WIRD_TUTORIAL=[{"img": "tour-1-mushaf.webp", "alt": "لوحة «العرض والمصاحف» في حسن الصحبة: اختيار شكل المصحف ولون الورق وتخطيط الصفحة", "title": "اختر مصحفك واقرأ بخشوع", "lead": "مصاحف كاملة بطبعاتها المعتمدة، ولون ورق وتخطيط يناسب عينيك.", "steps": [["افتح «العرض والمصاحف»", "من شريط المصحف، لتجد كل المصاحف المتاحة في مكان واحد."], ["اختر شكل المصحف", "المدينة بطبعاته، أو التجويد الملوّن، أو الشمرلي، أو القراءات العشرين."], ["اضبط القراءة على راحتك", "لون الورق: نهاري أو كريمي أو عتيق أو ليلي، وملء الشاشة أو صفحة واحدة."]]}, {"img": "tour-2-tasmee.webp", "alt": "صفحة المصحف بالوضع الليلي مع زر «تسميع» في الشريط السفلي", "title": "سمّع حفظك وتابع إتقانك في حسابك الشخصي", "lead": "يتابع تلاوتك كلمةً بكلمة دون إنترنت، ويحفظ سجلّ جلساتك ونسبة إتقانك على جهازك.", "steps": [["اضغط «تسميع»", "من الشريط السفلي في صفحة المصحف وحدّد النطاق أو الاختبار الغيبي."], ["اقرأ من حفظك", "تتوهّج الكلمة التي تنطقها بالذهبي، ويظهر تنبيه الخطأ والتجويد فوراً."], ["راجع حساب التسميع", "سجلّ جلساتك ونقاط قوّتك ومواضع المراجعة محفوظة بخصوصية تامّة على هاتفك."]]}, {"img": "tour-7-shamela.webp", "alt": "خزانة المكتبة الشاملة وكتب التفسير والعلوم الشرعية", "title": "خزانة «المكتبة الشاملة» وبوابة طالب العلم", "lead": "٨٬٥٨٩ كتاباً شرعياً ولغوياً في ٤٠ قسماً، مع ٢١ موسوعة قرآنية وقراءة صوتية طبيعية دون إنترنت.", "steps": [["ابدأ من المسارات الثمانية", "٥٢ كتاباً تأسيسياً مفهرساً للبدء الفوري، أو ابحث في ٨٬٥٨٩ كتاباً بالعنوان والمؤلف."], ["اقرأ بتقليب ورقي وحواشٍ سفلية", "تصفّح بترقيم الجزء والصفحة (ج / ص) وافتح الحواشي بلمسة دون مغادرة موضعك."], ["استمع للقراءة الصوتية الطبيعية", "مُقرئ صوتي عربي يشكّل النص ويظلّل الجملة المقروءة مع تحكم في السرعة ومؤقّت للنوم."]]}, {"img": "tour-3-tadabbur.webp", "alt": "نافذة تدبّر الآية مفتوحة على لوحة المتشابهات", "title": "تدبّر كل آية بأربع لوحات", "lead": "التفسير والقراءات والمتشابهات والمكتبة — كلها حول الآية التي أمامك.", "steps": [["اضغط مطولاً على أي آية", "تنفتح «نافذة تدبّر الآية» أسفل الصفحة."], ["قارن بين ٢١ موسوعة قرآنية", "الطبري، ابن كثير، القرطبي، السعدي، التحرير والتنوير، أضواء البيان، والإعراب."], ["قارن المتشابهات وانتقل إليها", "الفروق ملوّنة مع ضابط للحفظ، واضغط لتنتقل ثم تعود إلى موضعك."]]}, {"img": "tour-5-tools.webp", "alt": "مواقيت الصلاة واستوديو الأذان والمواسم الهجرية والودجات", "title": "استوديو الأذان المخصّص ومواسم العام الهجري", "lead": "أذان بصوتك المفضّل، ونغمة هادئة للفجر والسحور، ومتابعة ١٦ موسماً إيمانياً.", "steps": [["افتح «استوديو الأذان المخصّص»", "اختر أي مقطع صوتي من هاتفك، اضبط بدايته ونهايته وتدرّجه الهادئ، وعيّنه للفجر أو لكل الصلوات."], ["تابع المواسم الهجرية والسحور", "تنبيه ليلة المناسبة عند المغرب لرمضان وعرفة وعاشوراء والأيام البيض، ومنبّه سحور بضغطة واحدة."], ["الشروق والثلث الأخير و٥ ودجات", "عدّ تنازلي للشروق والضحى وحساب للثلث الأخير، مع ودجات أنيقة للمواقيت والورد والمناسبات."]]}];</script>
+<script src="config.js?v=1600"></script>
+<script src="assets/app.js?v=1600"></script>
 </body>
 </html>

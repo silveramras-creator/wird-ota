@@ -1,4 +1,4 @@
-/* Husn al-Suhba — site engine v3 (1.5.88). Zero-jargon UI; verification stays silent. */
+/* Husn al-Suhba — site engine v3 (1.5.98). Zero-jargon UI; verification stays silent. */
 "use strict";
 (function () {
   var CFG = window.WIRD_CONFIG || {};
@@ -9,7 +9,7 @@
   var BASE = B.getAttribute("data-base") || "./";
   var ROOT = "https://silveramras-creator.github.io/";
   var PRIMARY = CFG.PRIMARY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk";
-  var RETRY = CFG.RETRY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/download/v1.5.88/wird-1588.apk";
+  var RETRY = CFG.RETRY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/download/v1.5.98/wird-1598.apk";
   var CH_LOCAL = BASE + "channel.json";
   var SPKI = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMS2RmGBu8HIpyLKl3/Cad41fQ1rFzT6BiPARU62GKmXUjVtfGyFniOXJbEzPeaFQV4OJheRrrm6+bltXVkDXSA==";
   var CERT = "991adfb99afd552f0df35fa0d2125e2ccf63a6433421a759e2bb9af01f67b1be";
@@ -56,7 +56,7 @@
     else fallback();
   }
   function share(btn) {
-    var data = { title: "حسن الصحبة", text: "حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك: مصاحف كاملة، تسميع صوتي، أذان وأذكار. مجاني للأبد وبلا إعلانات.", url: ROOT };
+    var data = { title: "حسن الصحبة", text: "حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك وخزانة التراث: مصاحف كاملة بتسميع صوتي كلمة بكلمة، والمكتبة الشاملة (٨٬٥٨٩ كتاباً بقراءة صوتية طبيعية)، واستوديو الأذان والمواسم الهجرية. مجاني للأبد وبلا إعلانات.", url: ROOT };
     if (navigator.share) navigator.share(data).catch(function () {});
     else copyText(ROOT, btn, "تم نسخ رابط الموقع ✓");
   }
