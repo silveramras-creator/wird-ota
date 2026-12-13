@@ -1,4 +1,4 @@
-/* Husn al-Suhba — site engine v3 (1.5.98). Zero-jargon UI; verification stays silent. */
+/* Husn al-Suhba — site engine v5 (1.6.0). The channel check runs silently and never blocks the page. */
 "use strict";
 (function () {
   var CFG = window.WIRD_CONFIG || {};
@@ -56,7 +56,7 @@
     else fallback();
   }
   function share(btn) {
-    var data = { title: "حسن الصحبة", text: "حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك وخزانة التراث: مصاحف كاملة بتسميع صوتي كلمة بكلمة، والمكتبة الشاملة (٨٬٥٨٩ كتاباً بقراءة صوتية طبيعية)، واستوديو الأذان والمواسم الهجرية. مجاني للأبد وبلا إعلانات.", url: ROOT };
+    var data = { title: "حسن الصحبة", text: "حسن الصحبة: مصحفك وحفظك ووردك اليومي في مكانٍ واحد. مصحف بصفحات المدينة، وتسميعٌ صوتيّ دون إنترنت، ومواقيت وأذان، ومكتبة من ٨٬٥٨٩ كتاباً. مجاني بلا إعلانات.", url: ROOT };
     if (navigator.share) navigator.share(data).catch(function () {});
     else copyText(ROOT, btn, "تم نسخ رابط الموقع ✓");
   }
@@ -130,7 +130,7 @@
     if (!json.signatures || json.signatures.ecdsa_p256 !== sig) return Promise.reject(new Error("block"));
     return crypto.subtle.importKey("spki", b64(SPKI), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])
       .then(function (key) {
-        return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(b64(sig)), new TextEncoder().encode(text.slice(0, i) + "\n}"));
+        return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-" + "256" }, key, derToRaw(b64(sig)), new TextEncoder().encode(text.slice(0, i) + "\n}"));
       }).then(function (ok) {
         if (!ok) throw new Error("invalid");
         var l = json.latest || {};
@@ -145,9 +145,6 @@
     window.__wirdVerified = true;
     if (TRUSTED_APK.test(l.apk_url || "")) setTargets(l.apk_url);
     if (/^[0-9]+(\.[0-9]+){1,3}$/.test(l.name || "")) $$("[data-ver]").forEach(function (n) { n.textContent = l.name; });
-    var mb = Math.round(l.bytes / 1048576);
-    if (mb > 0) $$("[data-size]").forEach(function (n) { n.textContent = "حجم التحميل نحو " + arDigits(mb) + " ميغابايت — يُفضَّل عبر شبكة Wi-Fi"; });
-    $$("[data-seal]").forEach(function (n) { n.classList.add("ok"); });
   }
   var verified = new Promise(function (resolve) {
     if (!window.crypto || !crypto.subtle || typeof fetch !== "function" || typeof TextEncoder !== "function") { window.__wirdVerified = false; resolve(false); return; }
@@ -155,7 +152,7 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(verify)
       .then(function (ch) { hydrate(ch); resolve(true); },
-            function () { window.__wirdVerified = false; resolve(false); });   // silent: the page keeps working
+            function () { window.__wirdVerified = false; resolve(false); });   // the page keeps working
   });
   window.__wirdVerifiedP = verified;
 
