@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://gwwikfsogfspbmrckryf.supabase.co https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>حسن الصحبة — تحميل التطبيق</title>
-<meta name="description" content="حسن الصحبة: مصحف شريف بتقليب واقعي، تسميع صوتي ذكي يصحّح لك دون إنترنت، أذان دقيق ومكتبة إسلامية متكاملة — مجاناً وبلا إعلانات.">
-<meta name="theme-color" content="#062419">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
+<meta name="theme-color" content="#0A4434">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="حسن الصحبة">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://silveramras-creator.github.io/wird-ota/apk/">
-<meta property="og:title" content="حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك">
-<meta property="og:description" content="حسن الصحبة: مصحف شريف بتقليب واقعي، تسميع صوتي ذكي يصحّح لك دون إنترنت، أذان دقيق ومكتبة إسلامية متكاملة — مجاناً وبلا إعلانات.">
+<meta property="og:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
+<meta property="og:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
 <meta property="og:image" content="https://silveramras-creator.github.io/og-card.jpg">
 <meta property="og:image:secure_url" content="https://silveramras-creator.github.io/og-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,64 +21,269 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="شعار حسن الصحبة: قطرة ديوانية ذهبية على خلفية زمردية">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="حسن الصحبة — رفيقك اليومي مع كتاب الله وصلاتك">
-<meta name="twitter:description" content="حسن الصحبة: مصحف شريف بتقليب واقعي، تسميع صوتي ذكي يصحّح لك دون إنترنت، أذان دقيق ومكتبة إسلامية متكاملة — مجاناً وبلا إعلانات.">
+<meta name="twitter:title" content="حسن الصحبة — المصحف الشريف والأذكار ومواقيت الصلاة والتسميع">
+<meta name="twitter:description" content="تحميل مباشر موقّع رقمياً لتطبيق حسن الصحبة لأجهزة أندرويد: المصحف الشريف، الأذكار، مواقيت الصلاة والتسميع.">
 <meta name="twitter:image" content="https://silveramras-creator.github.io/og-card.jpg">
 <link rel="canonical" href="https://silveramras-creator.github.io/apk/">
-<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preload" href="../assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1588">
-<script>document.documentElement.className="js";</script>
+<link rel="icon" href="../qr-root.svg" type="image/svg+xml">
+<style>
+  :root { --emerald:#0F5E46; --emerald-mid:#0A4434; --emerald-deep:#041A14; --gold:#C6973F; --gold-light:#E6C97A; --ivory:#FCF8F0; --ink:#1E2A25; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; background:var(--ivory); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Amiri","Segoe UI","Tahoma",system-ui,sans-serif; line-height:1.7; }
+  body { display:flex; flex-direction:column; align-items:center; padding:calc(16px + env(safe-area-inset-top)) 14px 24px; }
+  .card { width:100%; max-width:540px; border-radius:22px; }
+  .banner { overflow:hidden; color:var(--ivory);
+    background:radial-gradient(120% 70% at 50% 0%, rgba(212,162,67,.16), transparent 60%), linear-gradient(165deg,#0A4434 0%,#06261E 60%,#041A14 100%);
+    border:1px solid rgba(198,151,63,.7); box-shadow:0 12px 32px rgba(4,26,20,.25), inset 0 0 0 4px rgba(4,26,20,.6), inset 0 0 0 5px rgba(229,190,107,.35); }
+  .top { display:flex; align-items:center; gap:14px; padding:20px 20px 12px; }
+  .crest { width:58px; height:58px; flex:none; }
+  h1 { margin:0; font-size:clamp(20px,5.6vw,25px); color:var(--gold-light); font-weight:700; }
+  .lead { margin:2px 0 0; font-size:15px; opacity:.92; }
+  .bar { height:4px; background:rgba(250,246,238,.15); }
+  .bar i { display:block; height:100%; width:35%; background:var(--gold); animation:slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0% { transform:translateX(120%); } 100% { transform:translateX(-320%); } }
+  .bar.done i { width:100%; animation:none; }
+  .body { padding:14px 20px 20px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:14px; font-weight:700;
+    background:rgba(230,201,122,.16); color:var(--gold-light); border:1px solid rgba(230,201,122,.55); }
+  .badge.bad { background:rgba(255,120,100,.14); color:#FFD7CF; border-color:rgba(255,160,140,.6); }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:14px; color:#E9E1CC; }
+  .sharow { display:flex; align-items:center; gap:8px; margin-top:8px; }
+  .sha { flex:1; font-size:11px; direction:ltr; unicode-bidi:isolate; word-break:break-all; color:#CFC5AA; font-family:ui-monospace,Menlo,monospace; }
+  .mini { flex:none; min-height:32px; padding:0 10px; border-radius:10px; border:1px solid rgba(230,201,122,.6); background:transparent;
+    color:var(--gold-light); font:inherit; font-size:12px; cursor:pointer; }
+  .cta { display:flex; align-items:center; justify-content:center; text-align:center; min-height:62px; margin-top:16px; padding:10px 14px;
+    border-radius:16px; background:linear-gradient(180deg,#E6C97A,#C6973F); color:#1d1406; font-weight:800; font-size:clamp(17px,5vw,20px);
+    text-decoration:none; box-shadow:0 6px 18px rgba(198,151,63,.35); }
+  .alt { display:block; margin-top:10px; text-align:center; color:var(--gold-light); font-size:14px; }
+  .steps { margin:14px 0 0; padding:0 18px 0 0; font-size:14px; color:#E9E1CC; }
+  .steps li { margin:2px 0; }
+  .panel { width:100%; max-width:540px; margin-top:14px; background:#fff; color:var(--ink); border-radius:18px; border:2px solid var(--gold); padding:18px; }
+  .panel h2 { margin:0 0 8px; font-size:19px; color:var(--emerald); }
+  .panel p { margin:0; font-size:16px; }
+  .pinned { position:sticky; top:0; z-index:10; margin:0 0 14px; box-shadow:0 8px 24px rgba(4,26,20,.28); }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:52px; margin-top:12px; border-radius:14px; border:0;
+    background:var(--emerald); color:var(--ivory); font:inherit; font-weight:700; font-size:17px; text-decoration:none; cursor:pointer; width:100%; }
+  .btn.ghost { background:transparent; color:var(--emerald); border:1px solid var(--gold); min-height:46px; font-size:15px; }
+  .hint { margin-top:10px; font-size:14px; color:#5a6a63; }
+  .desk { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .desk img { width:220px; height:220px; border-radius:16px; background:#FBF6EA; border:2px solid var(--gold); }
+  .desk .side { flex:1; min-width:200px; }
+  .hidden { display:none !important; }
+  footer { margin-top:18px; font-size:12px; color:#6b7a73; text-align:center; max-width:540px; }
+  footer a { color:inherit; }
+  footer code { direction:ltr; unicode-bidi:isolate; font-size:10px; word-break:break-all; }
+  @media (prefers-color-scheme: dark) {
+    html,body { background:#041A14; color:#E9E3D2; }
+    .panel { background:#0A2A20; color:#E9E3D2; } .panel h2 { color:var(--gold-light); }
+    .btn.ghost { color:var(--gold-light); } .hint, footer { color:#93A39B; }
+  }
+</style>
 </head>
-<body data-page="apk" data-base="../">
-<div class="page">
-<div class="topbar hidden" id="wvbar" role="region" aria-label="فتح في المتصفح">
-  <div class="wrap">
-    <p>للتحميل السريع، اضغط هنا للفتح في متصفح Chrome<small>أو اضغط ⋮ أعلى الشاشة ثم «فتح في المتصفح».</small></p>
-    <div class="acts">
-      <a class="btn btn-gold btn-sm" data-intent href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8 4.8 6.7M15.1 13.8l-4.1 7.1"/></svg>افتح في Chrome</a>
-      <button class="btn btn-ghost btn-sm" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>نسخ رابط التحميل</button>
+<body data-page="apk">
+<section class="panel pinned hidden" id="webview" role="alert">
+  <h2>متصفح هذا التطبيق يمنع تحميل الملفات</h2>
+  <p>افتح الرابط في متصفح Chrome ليبدأ التحميل فوراً.</p>
+  <a class="btn" id="chrome" href="intent://silveramras-creator.github.io/apk/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fgithub.com%2Fsilveramras-creator%2Fwird-ota%2Freleases%2Flatest%2Fdownload%2Fwird.apk;end">افتح في متصفح Chrome للتحميل الفوري</a>
+  <button class="btn ghost" id="copy" type="button">نسخ رابط التحميل</button>
+  <p class="hint">أو اضغط على (⋮) بالأعلى ← الفتح في المتصفح</p>
+</section>
+
+<section class="card banner" role="status" aria-live="polite">
+  <div class="top">
+    <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 4 C72 26 88 44 88 62 A38 38 0 0 1 12 62 C12 44 28 26 50 4Z" fill="#063B2D" stroke="#C99432" stroke-width="4"/>
+      <polygon fill="#E5BE6B" points="50,34 55.4,48.6 70,46 58.6,56 70,66 55.4,63.4 50,78 44.6,63.4 30,66 41.4,56 30,46 44.6,48.6"/>
+      <circle cx="50" cy="56" r="5" fill="#0E735B"/>
+    </svg>
+    <div>
+      <h1 id="title">تحميل تطبيق حسن الصحبة</h1>
+      <p class="lead" id="lead">المصحف الشريف والأذكار ومواقيت الصلاة والتسميع — لأجهزة أندرويد.</p>
     </div>
   </div>
-</div>
-<div class="topbar hidden" id="iosbar" role="region" aria-label="أجهزة آيفون">
-  <div class="wrap">
-    <p>حسن الصحبة متاح حالياً لأجهزة أندرويد<small>أرسل رابط الموقع إلى هاتف أندرويد — لك أو لمن تحب — لتثبيته هناك.</small></p>
-    <div class="acts"><button class="btn btn-gold btn-sm" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></svg>إرسال الرابط</button></div>
+  <div class="bar" id="bar"><i></i></div>
+  <div class="body">
+    <span class="badge hidden" id="badge">تم التحقق من التوقيع الرقمي للمطور ✓</span>
+    <div class="meta" id="meta"><span id="ver">الإصدار: ١.٦.٠</span><span id="size">الحجم: ٤٥.٥ م.ب</span></div>
+    <div class="sharow"><div class="sha" id="sha">SHA-256 ff3a4c3753c5467e66b8969edd2cb4a691221d60029eb63041f405639053bccd</div><button class="mini" id="copysha" type="button">نسخ</button></div>
+    <a class="cta" id="cta" href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk" download="HusnAlSuhba-1.6.0.apk" rel="nofollow noopener">تحميل التطبيق الآن (APK · ٤٥.٥ م.ب)</a>
+    <a class="alt" id="alt" href="https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/wird.apk" download="HusnAlSuhba-1.6.0.apk" rel="nofollow noopener">بدء بطيء؟ التحميل من الخادم الاحتياطي</a>
+    <a class="cta hidden" id="play" href="#" rel="noopener">متوفر على Google Play</a>
+    <ol class="steps" id="steps">
+      <li>بعد اكتمال التحميل افتح الملف من شريط الإشعارات واضغط «تثبيت».</li>
+      <li>إن طُلب منك، اسمح بالتثبيت من هذا المصدر ثم ارجع واضغط «تثبيت».</li>
+      <li>إن كان التطبيق مثبتاً فسيُحدَّث مع الحفاظ على بياناتك.</li>
+    </ol>
   </div>
-</div>
-
-<header class="nav"><div class="wrap"><nav class="bar" aria-label="القائمة">
-  <a class="brand" href="../" aria-label="حسن الصحبة — الصفحة الرئيسية"><img src="../assets/emblem-96.webp" alt="" width="40" height="41"><span>حسن الصحبة</span></a>
-  <a class="link-quiet" href="../">تعرّف على التطبيق</a>
-</nav></div></header>
-<main>
-<section class="panel glass tz" aria-labelledby="title">
-  <img class="crest" src="../assets/emblem-224.webp" alt="شعار حسن الصحبة" width="96" height="98">
-  <h1 id="title">جاري تجهيز تحميل حسن الصحبة…</h1>
-  <p class="lead" id="lead">سيبدأ التحميل تلقائياً خلال لحظة.</p>
-  <div class="progress" id="prog"><i></i></div>
-  <div class="center">
-    <a class="btn btn-gold btn-lg glow" data-dl href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>حمّل التطبيق الآن مجاناً</a>
-    <a class="link-quiet" data-retry href="https://github.com/silveramras-creator/wird-ota/releases/download/v1.5.88/wird-1588.apk">لم يبدأ التحميل؟ حاول مرة أخرى</a>
-    <p class="dl-note" data-size>لأجهزة أندرويد — يُفضَّل التحميل عبر شبكة Wi-Fi</p>
-  </div>
-  <ul class="trust">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4zm0 0s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4z"/></svg>مجاني ١٠٠٪</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>بدون أي إعلانات</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5.5 12.4a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>يعمل دون إنترنت</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>نسخة رسمية آمنة</li>
-  </ul>
-  <ol class="steps">
-  <li><div><b>انتظر اكتمال التحميل</b><span>ثوانٍ قليلة حسب سرعة الإنترنت.</span></div></li>
-  <li><div><b>افتح الملف من شريط الإشعارات</b><span>إذا ظهر تنبيه أندرويد المعتاد فاختر «السماح من هذا المصدر» ثم «تثبيت».</span></div></li>
-  <li><div><b>ابدأ وردك اليومي</b><span>إن كان التطبيق مثبّتاً فسيُحدَّث مع الحفاظ على بياناتك.</span></div></li>
-</ol>
-  <div class="hidden qr-inline" data-desktop><div class="qr-box" role="img" aria-label="رمز مسح يفتح موقع حسن الصحبة"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#062419" d="M2 2h7v1h-7zM11 2h2v1h-2zM16 2h8v1h-8zM25 2h1v1h-1zM27 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM16 4h4v1h-4zM21 4h1v1h-1zM23 4h2v1h-2zM27 4h4v1h-4zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM19 6h2v1h-2zM23 6h3v1h-3zM28 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h1v1h-1zM18 7h4v1h-4zM23 7h1v1h-1zM26 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM12 9h2v1h-2zM16 9h1v1h-1zM21 9h1v1h-1zM23 9h5v1h-5zM29 9h2v1h-2zM5 10h2v1h-2zM8 10h2v1h-2zM11 10h1v1h-1zM13 10h2v1h-2zM22 10h2v1h-2zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM35 10h2v1h-2zM2 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM17 11h3v1h-3zM21 11h5v1h-5zM27 11h1v1h-1zM34 11h1v1h-1zM36 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h3v1h-3zM27 12h1v1h-1zM31 12h3v1h-3zM35 12h2v1h-2zM38 12h1v1h-1zM2 13h1v1h-1zM9 13h1v1h-1zM14 13h2v1h-2zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h2v1h-2zM31 13h4v1h-4zM36 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM18 14h2v1h-2zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM32 14h2v1h-2zM35 14h1v1h-1zM37 14h2v1h-2zM3 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM26 15h2v1h-2zM29 15h3v1h-3zM34 15h1v1h-1zM36 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h3v1h-3zM12 16h1v1h-1zM14 16h3v1h-3zM19 16h4v1h-4zM25 16h2v1h-2zM29 16h2v1h-2zM32 16h2v1h-2zM35 16h4v1h-4zM3 17h1v1h-1zM10 17h1v1h-1zM13 17h6v1h-6zM20 17h1v1h-1zM22 17h2v1h-2zM25 17h1v1h-1zM29 17h1v1h-1zM31 17h6v1h-6zM38 17h1v1h-1zM2 18h2v1h-2zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h2v1h-2zM15 18h2v1h-2zM18 18h3v1h-3zM23 18h1v1h-1zM27 18h2v1h-2zM32 18h1v1h-1zM36 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM35 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM11 20h2v1h-2zM15 20h1v1h-1zM21 20h4v1h-4zM26 20h5v1h-5zM33 20h1v1h-1zM35 20h1v1h-1zM38 20h1v1h-1zM4 21h1v1h-1zM9 21h4v1h-4zM16 21h1v1h-1zM18 21h5v1h-5zM27 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM33 21h3v1h-3zM2 22h2v1h-2zM5 22h4v1h-4zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h6v1h-6zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h2v1h-2zM37 22h2v1h-2zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM9 23h5v1h-5zM15 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM25 23h3v1h-3zM29 23h3v1h-3zM33 23h4v1h-4zM3 24h2v1h-2zM8 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM34 24h1v1h-1zM38 24h1v1h-1zM7 25h1v1h-1zM9 25h2v1h-2zM12 25h1v1h-1zM15 25h2v1h-2zM21 25h2v1h-2zM24 25h2v1h-2zM27 25h1v1h-1zM29 25h2v1h-2zM33 25h1v1h-1zM35 25h2v1h-2zM38 25h1v1h-1zM2 26h7v1h-7zM11 26h2v1h-2zM16 26h3v1h-3zM20 26h3v1h-3zM26 26h2v1h-2zM30 26h4v1h-4zM35 26h1v1h-1zM38 26h1v1h-1zM2 27h2v1h-2zM10 27h3v1h-3zM14 27h2v1h-2zM17 27h3v1h-3zM22 27h3v1h-3zM27 27h2v1h-2zM32 27h1v1h-1zM34 27h4v1h-4zM2 28h2v1h-2zM5 28h1v1h-1zM7 28h4v1h-4zM12 28h3v1h-3zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h3v1h-3zM29 28h2v1h-2zM32 28h1v1h-1zM35 28h1v1h-1zM37 28h2v1h-2zM2 29h1v1h-1zM5 29h2v1h-2zM10 29h1v1h-1zM12 29h3v1h-3zM17 29h1v1h-1zM20 29h3v1h-3zM25 29h1v1h-1zM30 29h2v1h-2zM35 29h3v1h-3zM2 30h1v1h-1zM4 30h5v1h-5zM10 30h2v1h-2zM14 30h1v1h-1zM17 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM29 30h10v1h-10zM10 31h1v1h-1zM15 31h1v1h-1zM18 31h3v1h-3zM22 31h3v1h-3zM27 31h1v1h-1zM30 31h1v1h-1zM34 31h4v1h-4zM2 32h7v1h-7zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM19 32h2v1h-2zM24 32h4v1h-4zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h3v1h-3zM38 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h4v1h-4zM18 33h2v1h-2zM21 33h1v1h-1zM24 33h1v1h-1zM26 33h2v1h-2zM30 33h1v1h-1zM34 33h2v1h-2zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h2v1h-2zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h3v1h-3zM23 34h3v1h-3zM28 34h7v1h-7zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h4v1h-4zM17 35h1v1h-1zM21 35h1v1h-1zM23 35h2v1h-2zM26 35h1v1h-1zM28 35h1v1h-1zM32 35h2v1h-2zM35 35h2v1h-2zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM11 36h2v1h-2zM14 36h2v1h-2zM17 36h1v1h-1zM21 36h1v1h-1zM23 36h3v1h-3zM29 36h1v1h-1zM33 36h2v1h-2zM37 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h1v1h-1zM15 37h3v1h-3zM19 37h1v1h-1zM21 37h1v1h-1zM24 37h3v1h-3zM29 37h1v1h-1zM33 37h1v1h-1zM35 37h4v1h-4zM2 38h7v1h-7zM12 38h1v1h-1zM14 38h1v1h-1zM16 38h1v1h-1zM18 38h2v1h-2zM21 38h2v1h-2zM24 38h3v1h-3zM30 38h1v1h-1zM32 38h3v1h-3zM38 38h1v1h-1z"/></svg></div><b>امسح بكاميرا هاتفك</b><span>لفتح صفحة التحميل على أندرويد</span></div>
 </section>
-</main>
-<footer class="mini-foot"><a href="../">الصفحة الرئيسية</a><a href="../privacy/">سياسة الخصوصية</a></footer>
-</div>
-<script src="../config.js?v=1588"></script>
-<script src="../assets/app.js?v=1588"></script>
+
+<section class="panel hidden" id="ios">
+  <h2>تطبيق حسن الصحبة متاح حالياً لأجهزة Android فقط</h2>
+  <p>يمكنك مشاركة الرابط مع أصدقائك أو فتحه من هاتف أندرويد.</p>
+  <button class="btn" id="share" type="button">مشاركة الرابط</button>
+</section>
+
+<section class="panel hidden" id="desktop">
+  <div class="desk">
+    <img id="qr" src="../qr-root.svg" alt="رمز QR لتحميل حسن الصحبة: silveramras-creator.github.io">
+    <div class="side">
+      <h2>امسح الرمز بكاميرا هاتفك الأندرويد</h2>
+      <p>أو حمّل الملف مباشرة ثم انقله إلى هاتفك.</p>
+      <a class="btn" id="deskdl" href="https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk" rel="nofollow noopener">تحميل مباشر (APK)</a>
+    </div>
+  </div>
+</section>
+
+<footer>تحقق التوقيع: ECDSA P-256 بالمفتاح المثبّت نفسه في التطبيق · بصمة شهادة التوقيع
+  <code>99:1A:DF:B9:9A:FD:55:2F:0D:F3:5F:A0:D2:12:5E:2C:CF:63:A6:43:34:21:A7:59:E2:BB:9A:F0:1F:67:B1:BE</code><br><a href="../privacy/">سياسة الخصوصية · Privacy</a></footer>
+
+<script src="../config.js"></script>
+<script>
+"use strict";
+(function () {
+  var CFG = window.WIRD_CONFIG || {};
+  var APK = CFG.PRIMARY_APK_URL || "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk";
+  var SB_APK = CFG.FALLBACK_APK_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/wird.apk";
+  var LOCAL = "../channel.json";
+  var SB = CFG.FALLBACK_CHANNEL_URL || "https://gwwikfsogfspbmrckryf.supabase.co/storage/v1/object/public/wird-patches/channel.json";
+  var ROOT = "https://silveramras-creator.github.io/";
+  var SPKI = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMS2RmGBu8HIpyLKl3/Cad41fQ1rFzT6BiPARU62GKmXUjVtfGyFniOXJbEzPeaFQV4OJheRrrm6+bltXVkDXSA==";
+  var CERT = "991adfb99afd552f0df35fa0d2125e2ccf63a6433421a759e2bb9af01f67b1be";
+  var DLNAME = "HusnAlSuhba-1.6.0.apk";
+  var MARKER = ',\n "signatures": {\n  "ecdsa_p256": "';
+  var TRAILER = '"\n },\n "signature_covers": "channel-<code>.json without the `signatures` key, json.dumps(indent=1, ensure_ascii=False), UTF-8"\n}';
+  var IN_APP = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Messenger|Instagram|Telegram|TikTok|musical_ly|Bytedance|Line\/|Snapchat|Twitter|WhatsApp|; wv\)/i;
+  var TRUSTED_APK = /^https:\/\/(github\.com\/silveramras-creator\/wird-ota\/releases\/|gwwikfsogfspbmrckryf\.supabase\.co\/storage\/v1\/object\/public\/wird-patches\/)/;
+  var AUTO_MS = 150, FALLBACK_MS = 400;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) { $(id).classList.remove("hidden"); };
+  var hide = function (id) { $(id).classList.add("hidden"); };
+  var ua = navigator.userAgent || "";
+  var params = new URLSearchParams(location.search);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  var android = /Android/i.test(ua);
+  var inApp = params.get("webview") === "1" || IN_APP.test(ua);
+  var mode = ios ? "ios" : (inApp ? "webview" : (android ? "android" : (/Mobile|Tablet/i.test(ua) ? "android" : "desktop")));
+  var auto = params.get("auto") !== "0";
+  var apkUrl = APK, started = false, navStarted = false;
+  var arDigits = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  document.body.setAttribute("data-mode", mode);
+
+  if (CFG.PLAY_STORE_LIVE && /^https:\/\/play\.google\.com\//.test(CFG.PLAY_STORE_URL || "")) { $("play").href = CFG.PLAY_STORE_URL; show("play"); }
+  $("alt").href = SB_APK;
+
+  function copyText(text, btn, done) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand && document.execCommand("copy"); document.body.removeChild(ta);
+        if (ok) { btn.textContent = done; return; }
+      } catch (e) {}
+      window.prompt("انسخ الرابط:", text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = done; }, fallback);
+    } else fallback();
+  }
+
+  /** Non-destructive auto download: hidden <a download> click; location.assign only if no navigation started. */
+  function startDownload() {
+    if (started || !auto) return; started = true;
+    try { if (sessionStorage.getItem("wird_dl") === "1") { $("bar").classList.add("done"); return; } sessionStorage.setItem("wird_dl", "1"); } catch (e) {}
+    $("bar").classList.add("done");
+    $("title").textContent = "بدأ تحميل حسن الصحبة ✓";
+    $("lead").textContent = "تابع التحميل من شريط الإشعارات. لم يبدأ؟ اضغط الزر الذهبي بالأسفل.";
+    var url = apkUrl;
+    try {
+      var a = document.createElement("a"); a.href = url; a.setAttribute("download", DLNAME); a.rel = "noopener";
+      a.style.display = "none"; document.body.appendChild(a); a.click();
+    } catch (e) {}
+    setTimeout(function () { if (!navStarted) window.location.assign(url); }, FALLBACK_MS);
+  }
+  window.addEventListener("beforeunload", function () { navStarted = true; });
+  window.addEventListener("pagehide", function () { navStarted = true; });
+
+  $("copysha").addEventListener("click", function () { copyText(($("sha").textContent || "").replace("SHA-256 ", ""), $("copysha"), "تم ✓"); });
+  $("copy").addEventListener("click", function () { copyText(ROOT + "apk/", $("copy"), "تم نسخ الرابط ✓"); });
+  $("share").addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: "حسن الصحبة", text: "تطبيق حسن الصحبة لأندرويد", url: ROOT }).catch(function () {});
+    else copyText(ROOT, $("share"), "تم نسخ الرابط ✓");
+  });
+
+  if (mode === "webview") {
+    // Gesture-safe: NEVER auto-fire intent:// (blocked without a user gesture -> ERR_UNKNOWN_URL_SCHEME); the user taps.
+    show("webview"); $("bar").classList.add("done");
+    $("title").textContent = "افتح الرابط في المتصفح لإتمام التحميل";
+  } else if (mode === "ios") {
+    show("ios"); hide("cta"); hide("alt"); hide("steps"); $("bar").classList.add("done");
+    $("title").textContent = "حسن الصحبة — لأجهزة أندرويد";
+  } else if (mode === "desktop") {
+    show("desktop"); $("bar").classList.add("done");
+  } else {
+    setTimeout(startDownload, AUTO_MS);
+  }
+
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function derToRaw(der) {
+    var i = 0; if (der[i++] !== 0x30) throw new Error("sig");
+    var len = der[i++]; if (len & 0x80) i += len & 0x7f;
+    var out = new Uint8Array(64);
+    for (var k = 0; k < 2; k++) {
+      if (der[i++] !== 0x02) throw new Error("sig");
+      var l = der[i++], v = der.slice(i, i + l); i += l;
+      while (v.length > 32 && v[0] === 0) v = v.slice(1);
+      if (v.length > 32) throw new Error("sig");
+      out.set(v, k * 32 + (32 - v.length));
+    }
+    return out;
+  }
+  /** Verifies the detached ECDSA P-256 / SHA-256 signature of a channel.json exactly like the app does. */
+  function verify(text) {
+    var i = text.lastIndexOf(MARKER);
+    if (i <= 0 || text.slice(-TRAILER.length) !== TRAILER) return Promise.reject(new Error("envelope"));
+    var sig = text.slice(i + MARKER.length, text.length - TRAILER.length);
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(sig)) return Promise.reject(new Error("sig encoding"));
+    var json = JSON.parse(text);
+    if (!json.signatures || json.signatures.ecdsa_p256 !== sig) return Promise.reject(new Error("sig block"));
+    return crypto.subtle.importKey("spki", b64(SPKI), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])
+      .then(function (key) {
+        return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(b64(sig)), new TextEncoder().encode(text.slice(0, i) + "\n}"));
+      }).then(function (ok) {
+        if (!ok) throw new Error("signature invalid");
+        var l = json.latest || {};
+        if (json.schema !== 2 || json.channel !== "wird") throw new Error("schema");
+        if (!(Date.parse(json.expires_at) > Date.now())) throw new Error("expired");
+        if (!/^[0-9a-f]{64}$/.test(l.sha256 || "") || l.cert_sha256 !== CERT) throw new Error("latest");
+        return json;
+      });
+  }
+  function fetchVerified(urls, errs) {
+    if (!urls.length) return Promise.reject(new Error(errs.join("; ")));
+    var u = urls[0];
+    return fetch(u, { cache: "no-store", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(verify)
+      .catch(function (e) { errs.push(u + ": " + e.message); return fetchVerified(urls.slice(1), errs); });
+  }
+  function showVerified(ch) {
+    var l = ch.latest, mib = arDigits((l.bytes / 1048576).toFixed(1));
+    $("ver").textContent = "الإصدار: " + arDigits(l.name || l.code);
+    $("size").textContent = "الحجم: " + mib + " م.ب";
+    $("sha").textContent = "SHA-256 " + l.sha256;
+    if (TRUSTED_APK.test(l.apk_url || "")) { apkUrl = l.apk_url; $("cta").href = apkUrl; }
+    $("cta").textContent = "تحميل التطبيق الآن (APK · " + mib + " م.ب)";
+    $("badge").className = "badge"; $("badge").textContent = "تم التحقق من التوقيع الرقمي للمطور ✓";
+  }
+  function showUnverified(msg) {
+    $("badge").className = "badge bad"; $("badge").textContent = "تعذّر التحقق من التوقيع الآن";
+    if (window.console) console.warn("wird channel:", msg);
+  }
+  if (!window.crypto || !crypto.subtle || typeof fetch !== "function" || typeof TextEncoder !== "function") { showUnverified("no WebCrypto"); return; }
+  fetchVerified([LOCAL, SB], []).then(showVerified).catch(function (e) { showUnverified(e.message); });
+})();
+</script>
 </body>
 </html>

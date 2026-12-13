@@ -1,16 +1,16 @@
 {
  "schema": 2,
  "channel": "wird",
- "channel_version": 63,
- "generated_at": "2026-12-06T02:37:00Z",
- "expires_at": "2027-12-06T02:37:00Z",
+ "channel_version": 64,
+ "generated_at": "2026-12-13T11:03:04Z",
+ "expires_at": "2027-12-13T11:03:04Z",
  "latest": {
-  "code": 1588,
-  "name": "1.5.88",
-  "bytes": 47422854,
-  "sha256": "bc3e4787af112aede30b0036f35350b51439587748c8cc1190315b2001aac784",
+  "code": 1600,
+  "name": "1.6.0",
+  "bytes": 47706932,
+  "sha256": "ff3a4c3753c5467e66b8969edd2cb4a691221d60029eb63041f405639053bccd",
   "cert_sha256": "991adfb99afd552f0df35fa0d2125e2ccf63a6433421a759e2bb9af01f67b1be",
-  "notes": "إصدار ١.٥.٨٨ «حسن الصحبة» — ١) التسميع الصوتي يظلّل الكلمة التي تقرؤها كلمة بكلمة على كل المصاحف: مصحف المدينة، والتجويد الملوّن، والشمرلي، وصفحات القراءات العشر، مع إخفاء الكلمات في الحفظ الغيبي. ٢) متابعة أذكى للتلاوة: يتابعك حين تعيد المقطع أو تصحّح نفسك دون تنبيه خاطئ، ولا يتوقف المؤشر بعد التصحيح. ٣) خلفية مصوّرة ثابتة لا تومض عند التنقل، وزجاج أوضح، وخط مواقيت أكبر وأوضح في اللوحة والودجات. ٤) الموقع يتحدّد تلقائياً بدقة من جهازك، وتُحدَّث المواقيت فور تغيير المنطقة الزمنية أو الساعة، مع ضبط التاريخ الهجري (±٢) وتعديل كل صلاة بالدقائق.",
+  "notes": "إصدار ١.٦.٠ «حسن الصحبة» — إصلاح جذري لتنزيل الحزم والكتب: تعمل الحزم الخمس كلها حتى مع مجلد Download/Wird غير المقروء، وتنزيل واحد بلا تعليق ولا رفض، مع تشخيص واضح لكل حزمة.",
   "apk_url": "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk"
  },
  "recovery_url": "https://github.com/silveramras-creator/wird-ota/releases/latest/download/wird.apk",
@@ -235,7 +235,7 @@
   }
  ],
  "signatures": {
-  "ecdsa_p256": "MEQCIBj+3G/kp1PQ/uhcHPM/WGumRh1mCFONFKM8/BJq7RuEAiAmA/9FqDEG6j85YTKQq6df8bE38/CXRMVeWTUGU+PuJw=="
+  "ecdsa_p256": "MEUCIQCTOzdEnGTdcADWy3K6udMM/09FxrCE8DrEde4MocBEtwIgOd161AX5Qtsqz6QltqD/YpqihPOjDCc+PTWCgFtXw9M="
  },
  "signature_covers": "channel-<code>.json without the `signatures` key, json.dumps(indent=1, ensure_ascii=False), UTF-8"
 }
